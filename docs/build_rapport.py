@@ -36,7 +36,7 @@ def load(name):
 
 def n(v, digits=0):
     if v is None:return "non mesuré"
-    try:return f"{v:,.{digits}f}".replace(",", " ").replace(".", ",")
+    try:return f"{v:,.{digits}f}".replace(",", "\u00a0").replace(".", ",")
     except (ValueError,TypeError):return str(v)
 
 def p(text, style=BODY):
@@ -76,7 +76,8 @@ def screen(pattern,caption,maxheight=145):
     if not found:
         return [p("Preuve non disponible au moment de cette génération : "+caption,SMALL)]
     file=found[0]
-    crops={'01_spark_master.png':(0,0,1240,395),'03_rdd_dag_stages.png':(0,75,460,535),
+    crops={'07_console_microbatches.png':(310,270,900,620),'21_dashboard_exploitation.png':(400,110,975,920),
+        '01_spark_master.png':(0,0,1240,395),'03_rdd_dag_stages.png':(0,75,460,535),
         '05_sql_physical_plan.png':(305,230,930,400),'08_kafka_consumer_groups.png':(310,215,1300,245),
         '09_delta_history.png':(310,210,650,340),'12_graph_motifs.png':(310,205,600,390),
         '13_graphx_summary.png':(310,205,800,335),'20_live_lake_layers.png':(270,398,940,275)}
@@ -94,7 +95,7 @@ def chart(file,caption,maxheight=155):
     return [Image(str(file),iw*scale,ih*scale,hAlign="LEFT"),p(caption,CAP)]
 
 rdd=load("rdd_results.json"); sql=load("sql_results.json"); gf=load("graphframes_results.json")
-gx=load("graphx_results.json"); counts=load("streaming_counts.json")
+gx=load("graphx_results.json"); counts=load("streaming_counts.json"); live=load("live_results.json")
 before=load("restart_before.json"); after=load("restart_after.json")
 progress=load("streaming_progress.json")
 routes=load("rebalancing_routes.json")
@@ -106,7 +107,7 @@ pages.append(("01 / CADRAGE ET ARCHITECTURE",[
     head("Un système analytique au service de l'exploitation"),
     p("Pedali.ma est une entreprise fictive de vélos et trottinettes en libre-service à Casablanca, Rabat, Marrakech et Tanger. Le projet transforme les événements de trajet en indicateurs utiles : volume, chiffre d'affaires, durée, annulations, pannes et déséquilibre des stations. Le système opérationnel Spring Boot/PostgreSQL appartient au contexte métier ; la preuve de concept réalisée commence au producteur Python simulant ces événements. Elle évite de solliciter la base transactionnelle pour chaque analyse."),
     table([["Collecter","Traiter","Conserver et restituer"],
-           ["Producteur JSON → Kafka KRaft, topic trips, 3 partitions","Spark Standalone : Master + 2 Workers ; RDD, SQL, Streaming, GraphFrames/GraphX","Bronze JSON / Silver Parquet / Gold Delta et Parquet ; stockage S3 compatible, preuves et visualisation"]]),
+           ["Producteur JSON → Kafka KRaft, topic trips, 3 partitions","Spark Standalone : Master + 2 Workers ; RDD, SQL, Streaming, GraphFrames/GraphX","Bronze JSON / Silver Parquet / Gold Delta et Parquet ; stockage S3 compatible ; tableau de bord"]]),
     head("Rôles et positionnement de Spark"),
     p("Le <b>Driver</b>, lancé depuis Jupyter, crée la SparkSession et construit les plans. Le <b>SparkContext</b> coordonne les RDD, les jobs et les échanges avec le cluster. Le <b>Master</b>, gestionnaire de cluster, alloue des executors aux deux Workers. Les <b>Executors</b> exécutent les tâches et conservent leurs blocs et états. Chaque application est bornée à deux cœurs pour rendre les mesures reproductibles sur cette machine."),
     p("Par rapport au modèle MapReduce, Spark réduit les écritures intermédiaires sur disque, utiles ici pour réutiliser les trajets dans plusieurs calculs. Son DAG et ses API de streaming évitent aussi l'enchaînement de jobs batch distincts pour chaque micro-lot ou itération PageRank. Ces avantages ne dispensent pas de mesurer les shuffles et le coût de l'état."),
@@ -126,6 +127,9 @@ pages.append(("02 / DONNÉES ET PROTOCOLE",[
     head("Scénarios injectés pour éprouver les analyses"),
     p("Le flux Kafka ajoute environ 5 % d'événements datés de 15 minutes plus tôt et environ 2 % de publications doubles. Des séquences dirigées S-CAS-001 → S-CAS-002 font apparaître une station qui se vide ; S-MAR-001 → S-MAR-002 → S-MAR-003 → S-MAR-001 matérialise une boucle touristique. Les flux résidentiel/affaires changent de sens selon l'heure. Le véhicule V-FAULT-001 accumule des signalements de panne."),
     p("Ces scénarios fournissent une vérité connue pour vérifier la chaîne, sans constituer une validation statistique sur une flotte réelle. Le flux utilise une horloge événementielle accélérée de 6 secondes par événement, indépendante du temps de publication : fermer des fenêtres de dix minutes reste ainsi observable pendant la démonstration."),
+    head("Stockage objet"),
+    p("Le stockage est assuré par l'image pgsty/silo, fork communautaire compatible S3 de MinIO, car le registre historique MinIO n'était plus accessible sans authentification. Les traitements de cette démonstration écrivent d'abord dans le volume partagé lake/ ; les résultats sont ensuite copiés dans le bucket lake. Cette mise en œuvre ne doit pas être confondue avec un sink Spark s3a direct."),
+    *screen("20_live_lake_layers.png","Figure 2. Console S3 après la campagne principale : 2 429 objets.",95),
     head("Traçabilité des expérimentations"),
     p("Les sorties sont enregistrées dans evidence/ : résultats JSON, plans EXPLAIN, journaux console, progression des requêtes, offsets et historiques Delta. Les captures PNG proviennent des interfaces réellement ouvertes sur la machine ; les rapports citent leurs fichiers, sans remplacer une preuve d'exécution par un schéma illustratif."),
 ]))
@@ -139,7 +143,7 @@ pages.append(("03 / SPARKCORE, RDD ET DAG",[
     p("sc.textFile() lit les lignes, map(json.loads) les parse et filter retient ENDED. Le chiffre d'affaires est obtenu par map((city, price_mad)) puis reduceByKey. Pour les durées, la valeur (somme, nombre) permet de calculer la moyenne par ville/type en un seul reduceByKey. Le top 5 est extrait par takeOrdered sur les comptages des départs."),
     table(revrows,[CW*.49,CW*.51]),Spacer(1,6),table(avgrows,[CW*.31,CW*.23,CW*.23,CW*.23]),
     p("Le CA RDD a été calculé en <b>"+n(rdd.get("revenue_seconds"),3)+" s</b>, et l'ensemble des actions en "+n(rdd.get("total_seconds"),3)+" s. Les trois premiers départs sont S-MAR-003 (2 097), S-MAR-002 (2 079) et S-CAS-001 (2 076). Ces valeurs reflètent les scénarios injectés, et non une popularité observée dans une ville réelle."),
-    *screen("03_rdd_dag_stages.png","Figure 2. Job RDD dans Spark History : DAG. Stages et shuffle dans le PNG complet.",200),
+    *screen("03_rdd_dag_stages.png","Figure 3. Job RDD dans Spark History : DAG. Stages et shuffle dans le PNG complet.",200),
     head("Shuffle, lineage et tolérance aux pannes"),
     p("map, filter, reduceByKey et mapValues sont des transformations ; collect, count et takeOrdered déclenchent l'exécution. Le DAG du calcul de CA comporte deux stages : la redistribution par ville franchit une frontière de shuffle. La capture du job 0 montre 430 octets de shuffle pour environ 15,3 Mio lus. Le combiner local de reduceByKey réduit les volumes transférés lorsque les clés se répètent."),
     p("toDebugString expose HadoopRDD, les transformations intermédiaires et ShuffledRDD. Si une partition d'executor est perdue, Spark peut la recalculer à partir de cette lignée et des données sources. Cette propriété ne remplace ni la persistance durable de la source ni les checkpoints d'un traitement avec état."),
@@ -155,7 +159,7 @@ pages.append(("04 / SPARK SQL ET OPTIMISATION",[
         ["CA SQL",n(sql.get("sql_seconds"),3)+" s"],
         ["trip_band : UDF Python",n(sql.get("udf_seconds"),3)+" s"],
         ["trip_band : when / otherwise",n(sql.get("native_expression_seconds"),3)+" s"]],[CW*.73,CW*.27]),
-    *screen("05_sql_physical_plan.png","Figure 3. EXPLAIN réel : jointure diffusée et opérateurs physiques.",180),
+    *screen("05_sql_physical_plan.png","Figure 4. EXPLAIN réel : jointure diffusée et opérateurs physiques.",180),
     head("Pourquoi privilégier les expressions natives ?"),
     p("trip_band renvoie court pour d &lt; 600 s, moyen pour 600 ≤ d ≤ 1 800 s et long au-delà. Les deux versions donnent 4 560 courts, 13 005 moyens et 19 725 longs. L'UDF traverse la frontière JVM/Python ; when/otherwise reste une expression visible par Catalyst et bénéficie de la génération de code. L'expression native est ici plus rapide ; le ratio n'est pas une garantie universelle."),
     p("Un RDD expose des objets et des fonctions arbitraires ; Catalyst ne peut pas optimiser leur logique interne. Un DataFrame expose un schéma et des expressions relationnelles. Le Dataset typé, disponible en Scala/Java, ajoute des encodeurs et des contrôles de compilation ; PySpark ne propose pas l'équivalent typé. Tungsten optimise la représentation mémoire et l'exécution. Les mesures ci-dessus sont des essais uniques, sensibles au démarrage JVM, au cache et à l'ordre des requêtes ; elles ne constituent pas un benchmark contrôlé."),
@@ -164,8 +168,8 @@ pages.append(("04 / SPARK SQL ET OPTIMISATION",[
 pages.append(("05 / KAFKA ET STRUCTURED STREAMING",[
     head("Source → transformations → sinks"),
     p("Kafka conserve les événements sur trois partitions du topic trips. Spark lit value, partition, offset et timestamp ; from_json convertit value vers le schéma métier. Le flux est une table non bornée : chaque micro-batch ajoute des lignes, applique les transformations et met à jour les sorties. La Bronze conserve le JSON brut ainsi que les métadonnées Kafka pour permettre l'audit et le rejeu."),
-    p("La vérification utilise AvailableNow et maxOffsetsPerTrigger=150 : un backlog réel est traité en plusieurs micro-batches bornés. Le même script possède un mode continu de démonstration avec processingTime='10 seconds'. Cette option signifie micro-batch périodique ; elle ne désigne pas le moteur Continuous Processing. Celui-ci offre un ensemble d'opérations plus restreint et n'est pas adapté ici aux agrégations avec état."),
-    *screen("07*console*.png","Figure 4. Sink console : plusieurs micro-batches issus de Kafka.",155),
+    p("La vérification utilise AvailableNow et maxOffsetsPerTrigger=150 : un arriéré réel est traité en plusieurs micro-batches bornés. Le même script possède un mode continu de démonstration avec processingTime='10 seconds'. Cette option signifie micro-batch périodique ; elle ne désigne pas le moteur Continuous Processing. Celui-ci offre un ensemble d'opérations plus restreint et n'est pas adapté ici aux agrégations avec état."),
+    *screen("07*console*.png","Figure 5. Sink console : plusieurs micro-batches issus de Kafka.",300),
     table([["Mode","Sens et usage"],
            ["append","Uniquement les nouvelles lignes ; résultats de fenêtres lorsque le watermark permet leur fermeture."],
            ["update","Lignes modifiées depuis le dernier déclenchement ; le sink doit pouvoir appliquer ces mises à jour."],
@@ -183,7 +187,7 @@ pages.append(("06 / SILVER, FENÊTRES ET DELTA LAKE",[
            ["Sliding, 10 / 5 minutes","Par ville : FAULT_REPORTED / événements et CANCELLED / événements ; détecter une dégradation d'exploitation."],
            ["Session, inactivité 5 minutes","Par user_id : début, fin, durée et nombre d'événements/ENDED ; distinguer trajets enchaînés et simples changements d'état."]],[120,CW-120]),
     p("Les opérateurs avec état sont séparés : la Gold lit la Silver durable afin d'éviter une chaîne complexe dédoublonnage puis agrégation dans une seule requête. Le temps événementiel gouverne les trois fenêtres. Les taux de panne et d'annulation sont rapportés à tous les événements, conformément à la définition retenue ; ce ne sont pas des probabilités par trajet unique."),
-    *screen("09_delta_history.png","Figure 5. DESCRIBE HISTORY de la véritable table Delta Gold.",220),
+    *screen("09_delta_history.png","Figure 6. DESCRIBE HISTORY de la véritable table Delta Gold.",220),
     head("Transactions et limites de l'exactly-once"),
     p("La tumbling est écrite au format Delta dans lake/gold/kpi_city_10min. Son journal _delta_log enregistre les commits et rend la table relisible en batch. La cohérence de bout en bout suppose une source rejouable, des checkpoints conservant offsets et état, et un sink transactionnel ou idempotent. Réutiliser le même checkpoint permet de reprendre la requête à la frontière de micro-batch enregistrée."),
     p("Le sink console sert à observer, sans transaction garantissant qu'un affichage ne sera jamais répété. Un foreachBatch avec des effets externes exige aussi une logique d'idempotence. Enfin, un échec entre plusieurs sinks ne constitue pas une transaction atomique commune : chaque sortie dispose de sa progression propre."),
@@ -198,12 +202,13 @@ pages.append(("07 / REPRISE ET MESURES DE FIABILITÉ",[
         ["Clés Silver dupliquées",n(counts.get("duplicate_keys_silver"))],
         ["Fenêtres Gold tumbling / sliding",n(counts.get("gold"))+" / "+n(counts.get("sliding"))],
         ["Sessions closes",n(counts.get("sessions"))]],[CW*.69,CW*.31]),
-    *screen("08_kafka_consumer_groups.png","Figure 6. kafka-consumer-groups.sh --describe : offsets et lag du groupe d'audit.",132),
+    *screen("08_kafka_consumer_groups.png","Figure 7. kafka-consumer-groups.sh --describe : offsets et lag du groupe d'audit.",132),
     head("Comparer les offsets sans confondre leurs usages"),
     p("Le dossier checkpoints/.../offsets conserve les bornes lues par Spark pour chaque partition ; les commits de micro-batch indiquent lesquelles ont été validées. Kafka consumer-groups affiche, lui, les offsets engagés par un groupe Kafka classique. Structured Streaming ne s'appuie pas sur l'auto-commit du groupe pour restaurer sa progression : le checkpoint est son autorité."),
     p("Le groupe pedali-audit est un consommateur séparé. Ses offsets finaux (1 195, 1 134, 1 141) concordent avec le checkpoint Spark et totalisent 3 470 messages ; son lag nul ne prouve pas à lui seul l'exactly-once. La preuve croise ces bornes, les comptages, zéro clé Silver dupliquée et le rejeu explicite. Les 6 rejets tardifs restent en Bronze. dropDuplicates sans event_time dans la clé conserve ici son état ; la croissance mémoire reste à surveiller."),
-    head("Interprétation des performances"),
-    p("Les journaux de progression donnent inputRowsPerSecond, processedRowsPerSecond et durationMs par requête. Ils caractérisent cette exécution locale et cet état de charge. L'horloge événementielle accélérée du générateur interdit d'interpréter l'écart avec l'heure murale comme une latence réseau réaliste. Une étude de capacité exigerait plusieurs débits, répétitions et charges concurrentes."),
+    head("Débit, latence et arrêt brutal en mode continu"),
+    p("Un second essai, en mode continu (déclenchement de 10 s, producteur à 20 événements/s), a interrompu Spark pendant 40 secondes alors que le producteur continuait. Après la reprise, Bronze contient <b>"+n(live.get("messages_bronze"))+" messages</b>, sans offset manquant ni répété, et Silver exactement les <b>"+n(live.get("lignes_silver"))+" clés distinctes</b> de Bronze. L'arrêt final a coupé un micro-batch Silver en cours : il a été rejoué intégralement."),
+    p("Un micro-batch d'environ "+n(live.get("rows_micro_batch_median"))+" événements prend "+n(live.get("duree_mediane_s"),1)+" s (médiane). Au rattrapage, un lot de "+n(live.get("plus_gros_micro_batch"))+" événements est traité à "+n(live.get("debit_max_rps"))+" événements/s. La latence médiane entre Kafka et le fichier Bronze est de "+n(live.get("latence_bronze_mediane_s"),1)+" s, dominée par l'intervalle de déclenchement. Ce sont les mesures d'un seul PC, pas une étude de capacité."),
 ]))
 
 cityrows=[["Ville","Sommets","Arêtes dirigées"]]+[[x.get("city"),n(x.get("vertices")),n(x.get("edges"))] for x in gf.get("cities",[])]
@@ -215,7 +220,7 @@ pages.append(("08 / GRAPHE ORIENTÉ ET MOTIFS",[
     head("GraphFrames : rechercher des structures explicites"),
     p("GraphFrame(vertices, edges) exige les colonnes id, src, dst. find('(a)-[e1]→(b); (b)-[e2]→(a)') recherche les allers-retours ; un motif à trois arêtes recherche les cycles A → B → C → A. Les comparaisons d'identifiants évitent les permutations symétriques du même motif. Pour limiter l'explosion combinatoire, les motifs sont recherchés sur les corridors d'au moins cinq trajets."),
     p("Le calcul retrouve <b>"+n(gf.get("reciprocal_motifs"))+" allers-retours et "+n(gf.get("triangle_motifs"))+" cycles de trois stations</b> sur ce sous-graphe. La boucle touristique précise de Marrakech est "+("retrouvée" if gf.get("tourist_loop_found") else "non confirmée dans les résultats disponibles")+". Un motif sur des arêtes agrégées démontre des connexions réciproques, mais ne prouve pas qu'un même usager a réalisé toute la boucle."),
-    *screen("12_graph_motifs.png","Figure 7. Motifs GraphFrames : allers-retours et boucle touristique observés.",200),
+    *screen("12_graph_motifs.png","Figure 8. Motifs GraphFrames : allers-retours et boucle touristique observés.",200),
 ]))
 
 drain=gf.get("drain_station",[])
@@ -224,7 +229,7 @@ pages.append(("09 / CENTRALITÉ ET RÉÉQUILIBRAGE",[
     head("Comparer GraphX et GraphFrames"),
     p("GraphX construit Graph(verticesRDD, edgesRDD) à partir des mêmes Parquet. degrees compte les arêtes adjacentes ; connectedComponents détecte les sous-réseaux en ignorant l'orientation ; ShortestPaths calcule des distances vers des stations de référence sur le graphe orienté. PageRank est exécuté avec une probabilité de réinitialisation de 0,15 et dix itérations dans les deux API."),
     p("La comparaison observe <b>"+n(gx.get("degree_mismatches"))+" différence(s) de degré</b> ; l'écart maximal de PageRank normalisé vaut <b>"+format(gx.get("pagerank_max_abs_difference",0),'.3e')+"</b>. Les deux API retrouvent quatre composantes. Le PageRank est structurel, non pondéré ; les poids de trajet interviennent dans les soldes et corridors, pas dans les probabilités de transition."),
-    *screen("13_graphx_summary.png","Figure 8. Résultats GraphX et comparaison : mêmes données, dix itérations.",210),
+    *screen("13_graphx_summary.png","Figure 9. Résultats GraphX et comparaison : mêmes données, dix itérations.",210),
     head("Passer des flux aux décisions de flotte"),
     p("Les degrés pondérés sont arrivées = Σ poids entrants et départs = Σ poids sortants. Le solde net = arrivées - départs est calculé par station et période. Un ratio solde/capacité ≤ -0,5 déclenche REAPPROVISIONNER ; un ratio ≥ 0,5 déclenche DELESTER. Ces seuils expriment un signal de tension, à compléter par les stocks réellement présents et les réservations."),
     table(drainrows,[CW*.31,CW*.20,CW*.20,CW*.29]),
@@ -232,17 +237,12 @@ pages.append(("09 / CENTRALITÉ ET RÉÉQUILIBRAGE",[
     p("La centralité reflète l'attractivité et le rôle de correspondance dans le graphe observé ; elle ne mesure ni la demande non satisfaite ni l'accessibilité sociale. Une station vide peut être centrale. La carte fournie dimensionne les sommets selon le PageRank normalisé et les arêtes selon le volume ; seules les 35 liaisons les plus fréquentées sont dessinées pour rester lisibles.",SMALL),
 ]))
 
-pages.append(("10 / REPRODUCTIBILITÉ ET BILAN",[
+pages.append(("10 / TABLEAU DE BORD ET BILAN",[
+    head("Restituer les indicateurs à l'exploitant"),
+    p("Le tableau de bord (Streamlit, port 8502) lit directement la table Delta Gold et les Parquet validés par Spark, sans occuper le cluster. Il propose trois vues : exploitation par ville, station et type de véhicule ; suivi du flux en direct ; réseau et rééquilibrage. Le véhicule défaillant injecté, V-FAULT-001, ressort en tête des véhicules à contrôler."),
+    *screen("21_dashboard_exploitation.png","Figure 10. Vue Exploitation pendant le flux continu.",265),
     head("Rejouer la preuve de concept"),
     p("Lancer Docker Desktop puis docker compose up -d dans le dossier Pedali. Le README fournit les commandes des six parties et l'installation des connecteurs. Les versions effectivement utilisées sont Spark 3.5.0, Scala 2.12 et Java 17 ; le driver Jupyter et les workers doivent partager exactement la même version de Spark et le chemin /opt/pedali. Les anciens tags de conteneurs avaient provoqué une incompatibilité sérialisée ; elle a été corrigée avant les mesures."),
-    p("Le stockage est assuré par l'image pgsty/silo, fork communautaire compatible S3 de MinIO, car le registre historique MinIO n'était plus accessible sans authentification. Les traitements de cette démonstration écrivent d'abord dans le volume partagé lake/ ; les résultats sont ensuite copiés dans le bucket lake. Cette mise en œuvre ne doit pas être confondue avec un sink Spark s3a direct."),
-    *screen("20_live_lake_layers.png","Figure 9. Console S3 : 2 429 objets et quatre couches. Commande mc dans la capture 18.",150),
-    table([["Preuves et livrables","Emplacement"],
-        ["Code, versions, commandes et notebooks","README.md ; src/ ; scala/ ; notebooks/"],
-        ["Sources reproductibles","data/stations.json ; data/trips_history.jsonl ; producer.py"],
-        ["Résultats et journaux mesurés","evidence/*.json ; *.txt ; *.log ; eventlogs/"],
-        ["Données analytiques","lake/bronze ; lake/silver ; lake/gold ; checkpoints/"],
-        ["Captures réelles et carte du réseau","screenshots/*.png ; evidence/network_casablanca.png"]],[CW*.60,CW*.40]),
     head("Portée et améliorations"),
     p("Les six volets relient collecte, traitements distribués, état temporel et analyse de réseau. Les résultats mettent en évidence les scénarios injectés et montrent comment prioriser les réapprovisionnements. Ils restent ceux d'une preuve de concept synthétique locale : Kafka n'a qu'un broker, les checkpoints sont locaux, et la copie vers S3 n'est pas une transaction commune aux différentes couches."),
     p("Une exploitation réelle exige des volumes persistants pour Kafka et les checkpoints, plusieurs brokers, des accès protégés, une supervision de la fraîcheur, des tests de panne d'executor et de broker, une ingestion contractuelle depuis l'API et des données de stock. Les seuils doivent être validés avec l'équipe métier ; une optimisation de tournées remplacerait l'heuristique géographique."),

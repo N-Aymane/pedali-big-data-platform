@@ -40,10 +40,34 @@ def make_event(i,rng,stream=False):
         'price_mad':round(3+duration/60*.5,2) if ended else None,
         'event_time':moment.isoformat().replace('+00:00','Z')}
 
+def prochain(bootstrap,topic):
+    """Premier numéro jamais publié, d'après le topic puis d'après le watermark Silver.
+
+    Le second cas sert quand Kafka a déjà expiré les anciens messages : des trajets trop
+    anciens seraient sinon tous rejetés par le watermark.
+    """
+    from kafka import KafkaConsumer,TopicPartition
+    c=KafkaConsumer(bootstrap_servers=bootstrap,enable_auto_commit=False,consumer_timeout_ms=5000)
+    parts=[TopicPartition(topic,i) for i in c.partitions_for_topic(topic) or []];c.assign(parts)
+    fins=c.end_offsets(parts);plus_grand=-1
+    for t in parts:c.seek(t,max(0,fins[t]-200))
+    while any(c.position(t)<fins[t] for t in parts):
+        for lot in c.poll(1000).values():
+            for m in lot:
+                n=json.loads(m.value)['trip_id'][2:]
+                if n.isdigit():plus_grand=max(plus_grand,int(n))
+    c.close()
+    offsets=[f for f in (ROOT/'lake/checkpoints/silver/offsets').glob('*') if f.name.isdigit()]
+    if offsets:
+        wm=json.loads(max(offsets,key=lambda f:int(f.name)).read_text().splitlines()[1])['batchWatermarkMs']/1000
+        base=datetime(2026,11,15,tzinfo=timezone.utc).timestamp()
+        if wm>base:plus_grand=max(plus_grand,int((wm+600-base)/6))
+    return plus_grand+1
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--mode',choices=['file','kafka'],default='file')
     p.add_argument('--n',type=int,default=50000);p.add_argument('--rate',type=float,default=20)
-    p.add_argument('--start',type=int,default=0);p.add_argument('--bootstrap',default='kafka:9092')
+    p.add_argument('--start',type=int,default=0,help='-1 : continuer après le dernier trajet publié');p.add_argument('--bootstrap',default='kafka:9092')
     p.add_argument('--topic',default='trips');p.add_argument('--seed',type=int,default=42);a=p.parse_args()
     (ROOT/'data').mkdir(exist_ok=True)
     with (ROOT/'data/stations.json').open('w',encoding='utf-8') as f:
@@ -55,6 +79,8 @@ def main():
         print(json.dumps({'mode':'file','rows':a.n,'stations':400,'seed':a.seed}));return
     from kafka import KafkaProducer
     producer=KafkaProducer(bootstrap_servers=a.bootstrap,value_serializer=lambda x:json.dumps(x).encode());sent=0
+    if a.start<0:a.start=prochain(a.bootstrap,a.topic)
+    print('Premier trajet :',a.start,flush=True)
     for i in range(a.start,a.start+a.n):
         e=make_event(i,rng,True);producer.send(a.topic,key=e['trip_id'].encode(),value=e);sent+=1
         if i%50==0:producer.send(a.topic,key=e['trip_id'].encode(),value=e);sent+=1

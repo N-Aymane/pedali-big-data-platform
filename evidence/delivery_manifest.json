@@ -5,7 +5,7 @@
     "NAOURI Aymane"
   ],
   "report_pages": 10,
-  "screenshot_count": 25,
+  "screenshot_count": 28,
   "categories": {
     "Spark Master et deux Workers": [
       "01_spark_master.png",
@@ -35,6 +35,11 @@
     "Consumer group Kafka": [
       "08_kafka_consumer_groups.png",
       "16_checkpoint_recovery.png"
+    ],
+    "Tableau de bord": [
+      "21_dashboard_exploitation.png",
+      "22_dashboard_flux.png",
+      "23_dashboard_reseau.png"
     ],
     "GraphFrames, GraphX et Parquet": [
       "10_graphframes_model_motifs.png",
@@ -173,6 +178,21 @@
       "file": "20_live_lake_layers.png",
       "sha256": "936b4af37b6f2707c3bd383c341260a31841d7d6ed7d4a3075bb2378a1e39236",
       "bytes": 65620
+    },
+    {
+      "file": "21_dashboard_exploitation.png",
+      "sha256": "d373bc29b205d60d3e771342e7333c25975c0c96fea03f91536693d42fcb6e03",
+      "bytes": 190442
+    },
+    {
+      "file": "22_dashboard_flux.png",
+      "sha256": "589192a812be4247a3b033cfd731080a72fe608c2d0e93573de9bdb12396119b",
+      "bytes": 180715
+    },
+    {
+      "file": "23_dashboard_reseau.png",
+      "sha256": "74568f64ac04f73325fbdb3bd702d2246ba9bf6c79837e7dfb65a156e6ba1405",
+      "bytes": 191778
     }
   ]
 }

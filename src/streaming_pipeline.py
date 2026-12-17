@@ -4,10 +4,28 @@ Execution finie de verification: --stage source, puis --stage gold.
 Sans --live, AvailableNow vide le backlog en vrais micro-batches. --live emploie
 trigger(processingTime='10 seconds'); Ctrl+C arrete, le checkpoint permet reprise.
 """
-import argparse,json,time
+import argparse,json,shutil,time
 from pathlib import Path
 from pyspark.sql import functions as F
 from common import ROOT,session,trip_schema,station_schema
+
+def suivre(requetes):
+    """Mode continu : journalise chaque micro-batch terminé, pour le tableau de bord."""
+    dossier=ROOT/'lake/monitoring';dossier.mkdir(parents=True,exist_ok=True);vus={}
+    while all(q.isActive for q in requetes):
+        with (dossier/'live_progress.jsonl').open('a',encoding='utf-8') as f:
+            for q in requetes:
+                for x in q.recentProgress:
+                    if x['batchId']<=vus.get(q.name,-1) or 'addBatch' not in x['durationMs']:continue
+                    vus[q.name]=x['batchId'];etat=x.get('stateOperators') or [{}]
+                    f.write(json.dumps({'query':q.name,'run':str(q.runId),'batch':x['batchId'],'time':x['timestamp'],
+                        'rows':x['numInputRows'],'input_rps':x.get('inputRowsPerSecond'),'processed_rps':x.get('processedRowsPerSecond'),
+                        'duration_ms':x['durationMs'].get('triggerExecution'),'watermark':x.get('eventTime',{}).get('watermark'),
+                        'late_dropped':etat[0].get('numRowsDroppedByWatermark',0),
+                        'duplicates_dropped':etat[0].get('customMetrics',{}).get('numDroppedDuplicateRows',0)})+'\n')
+        time.sleep(3)
+    for q in requetes:
+        if q.exception():raise RuntimeError(str(q.exception()))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--stage',choices=['source','gold','inspect'],default='source')
@@ -17,6 +35,9 @@ def main():
     lake=str(ROOT/'lake');metrics=[];running=[]
 
     def execute(df,name,fmt,path=None,mode='append',partition=None):
+        if a.live and fmt=='console':
+            # Affichage de démonstration : il repart des messages récents, sans reprise à garantir.
+            name+='_live';shutil.rmtree(ROOT/'lake/checkpoints'/name,ignore_errors=True)
         writer=(df.writeStream.queryName(name).format(fmt).outputMode(mode)
             .option('checkpointLocation',lake+'/checkpoints/'+name))
         if path:writer=writer.option('path',lake+'/'+path)
@@ -34,10 +55,10 @@ def main():
                 'input':record['numInputRows'],'watermark':record.get('eventTime',{}).get('watermark'),
                 'state':record.get('stateOperators',[]),'sources':record.get('sources',[])}))
 
-    def kafka():
+    def kafka(debut='earliest'):
         return (s.readStream.format('kafka').option('kafka.bootstrap.servers','kafka:9092')
-            .option('subscribe','trips').option('startingOffsets','earliest')
-            .option('maxOffsetsPerTrigger',150).load())
+            .option('subscribe','trips').option('startingOffsets',debut)
+            .option('maxOffsetsPerTrigger',2000 if a.live else 150).load())
 
     if a.stage=='source':
         raw=kafka()
@@ -45,8 +66,11 @@ def main():
         execute(bronze,'bronze','json','bronze/trips_raw')
         parsed=kafka().select(F.from_json(F.col('value').cast('string'),trip_schema()).alias('trip')).select('trip.*')
         if a.console:
-            execute(parsed.select('trip_id','city','status','event_time'),'raw_console','console')
-            execute(parsed.groupBy('city','status').count(),'status_complete','console',mode='complete')
+            if a.live:
+                parsed_console=kafka('latest').select(F.from_json(F.col('value').cast('string'),trip_schema()).alias('trip')).select('trip.*')
+            else:parsed_console=parsed
+            execute(parsed_console.select('trip_id','city','status','event_time'),'raw_console','console')
+            execute(parsed_console.groupBy('city','status').count(),'status_complete','console',mode='complete')
         stations=s.read.schema(station_schema()).json(str(ROOT/'data/stations.json')).select(
             F.col('id').alias('start_station'),'district','zone_type','capacity')
         clean=(parsed.filter("trip_id is not null and event_time is not null and city is not null")
@@ -61,7 +85,7 @@ def main():
         # Decoupler les etats: eviter une chaine dedoublonnage + agregation.
         schema=s.read.parquet(lake+'/silver/trips_clean').schema
         def silver():
-            return s.readStream.schema(schema).option('maxFilesPerTrigger',8).parquet(lake+'/silver/trips_clean').withWatermark('event_time','10 minutes')
+            return s.readStream.schema(schema).option('maxFilesPerTrigger',400 if a.live else 8).parquet(lake+'/silver/trips_clean').withWatermark('event_time','10 minutes')
         tumbling=(silver().filter("status='ENDED'").groupBy(F.window('event_time','10 minutes'),'city')
             .agg(F.count('*').alias('trips'),F.round(F.sum('price_mad'),2).alias('revenue'),F.round(F.avg('duration_s'),2).alias('avg_duration')))
         execute(tumbling,'gold_tumbling','delta','gold/kpi_city_10min')
@@ -75,7 +99,7 @@ def main():
             .withColumn('duration_s',F.col('session.end').cast('long')-F.col('session.start').cast('long')))
         execute(sessions,'gold_sessions','parquet','gold/user_sessions')
     if a.live:
-        s.streams.awaitAnyTermination();return
+        suivre(running);return
     if a.stage in ('gold','inspect'):
         history=s.sql("DESCRIBE HISTORY delta.`"+lake+"/gold/kpi_city_10min`")
         (evidence/'delta_history.txt').write_text('DESCRIBE HISTORY delta.`lake/gold/kpi_city_10min`\n'+history._jdf.showString(20,40,False),encoding='utf-8')

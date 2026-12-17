@@ -1,0 +1,19 @@
+{
+  "messages_bronze": 6409,
+  "offsets_dupliques": 0,
+  "offsets_manquants": 0,
+  "cles_distinctes_bronze": 6283,
+  "lignes_silver": 6085,
+  "cles_dupliquees_silver": 0,
+  "doublons_elimines_silver": 122,
+  "rejets_watermark_silver": 0,
+  "micro_batches_silver": 26,
+  "plus_gros_micro_batch": 1250,
+  "rows_micro_batch_median": 202.0,
+  "duree_mediane_s": 3.6,
+  "duree_max_s": 13.0,
+  "debit_traitement_median_rps": 56.0,
+  "debit_max_rps": 114.0,
+  "latence_bronze_mediane_s": 7.7,
+  "latence_bronze_p95_s": 49.9
+}
