@@ -1,0 +1,39 @@
+== Parsed Logical Plan ==
+'Project [t.*, 's.name AS station_name#130, 's.district AS district#131, 's.zone_type, 's.capacity]
++- Join Inner, (start_station#4 = id#26)
+   :- SubqueryAlias t
+   :  +- Filter (((status#7 = ENDED) AND (duration_s#8 >= 0)) AND (price_mad#11 >= cast(0 as double)))
+   :     +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+   +- SubqueryAlias s
+      +- ResolvedHint (strategy=broadcast)
+         +- Relation [id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33,vertex_id#34L] json
+
+== Analyzed Logical Plan ==
+trip_id: string, user_id: string, vehicle_id: string, vehicle_type: string, start_station: string, end_station: string, city: string, status: string, duration_s: int, distance_km: double, battery_pct: int, price_mad: double, event_time: timestamp, station_name: string, district: string, zone_type: string, capacity: int
+Project [trip_id#0, user_id#1, vehicle_id#2, vehicle_type#3, start_station#4, end_station#5, city#6, status#7, duration_s#8, distance_km#9, battery_pct#10, price_mad#11, event_time#12, name#27 AS station_name#130, district#29 AS district#131, zone_type#30, capacity#31]
++- Join Inner, (start_station#4 = id#26)
+   :- SubqueryAlias t
+   :  +- Filter (((status#7 = ENDED) AND (duration_s#8 >= 0)) AND (price_mad#11 >= cast(0 as double)))
+   :     +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+   +- SubqueryAlias s
+      +- ResolvedHint (strategy=broadcast)
+         +- Relation [id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33,vertex_id#34L] json
+
+== Optimized Logical Plan ==
+Project [trip_id#0, user_id#1, vehicle_id#2, vehicle_type#3, start_station#4, end_station#5, city#6, status#7, duration_s#8, distance_km#9, battery_pct#10, price_mad#11, event_time#12, name#27 AS station_name#130, district#29, zone_type#30, capacity#31]
++- Join Inner, (start_station#4 = id#26), rightHint=(strategy=broadcast)
+   :- Filter ((((isnotnull(status#7) AND isnotnull(duration_s#8)) AND isnotnull(price_mad#11)) AND (((status#7 = ENDED) AND (duration_s#8 >= 0)) AND (price_mad#11 >= 0.0))) AND isnotnull(start_station#4))
+   :  +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+   +- Project [id#26, name#27, district#29, zone_type#30, capacity#31]
+      +- Filter isnotnull(id#26)
+         +- Relation [id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33,vertex_id#34L] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [trip_id#0, user_id#1, vehicle_id#2, vehicle_type#3, start_station#4, end_station#5, city#6, status#7, duration_s#8, distance_km#9, battery_pct#10, price_mad#11, event_time#12, name#27 AS station_name#130, district#29, zone_type#30, capacity#31]
+   +- BroadcastHashJoin [start_station#4], [id#26], Inner, BuildRight, false
+      :- Filter ((((((isnotnull(status#7) AND isnotnull(duration_s#8)) AND isnotnull(price_mad#11)) AND (status#7 = ENDED)) AND (duration_s#8 >= 0)) AND (price_mad#11 >= 0.0)) AND isnotnull(start_station#4))
+      :  +- FileScan json [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] Batched: false, DataFilters: [isnotnull(status#7), isnotnull(duration_s#8), isnotnull(price_mad#11), (status#7 = ENDED), (dura..., Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/pedali/data/trips_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), IsNotNull(duration_s), IsNotNull(price_mad), EqualTo(status,ENDED), GreaterTh..., ReadSchema: struct<trip_id:string,user_id:string,vehicle_id:string,vehicle_type:string,start_station:string,e...
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=607]
+         +- Filter isnotnull(id#26)
+            +- FileScan json [id#26,name#27,district#29,zone_type#30,capacity#31] Batched: false, DataFilters: [isnotnull(id#26)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/pedali/data/stations.json], PartitionFilters: [], PushedFilters: [IsNotNull(id)], ReadSchema: struct<id:string,name:string,district:string,zone_type:string,capacity:int>

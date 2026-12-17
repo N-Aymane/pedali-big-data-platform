@@ -1,0 +1,210 @@
+{
+  "spark_version": "3.5.0",
+  "app_id": "app-20261129094324-0008",
+  "input_rows": 50000,
+  "cleaned_ended_rows": 37290,
+  "stations": 400,
+  "revenue_by_city": [
+    {
+      "city": "Casablanca",
+      "revenue_mad": 177870.29
+    },
+    {
+      "city": "Marrakech",
+      "revenue_mad": 256510.8
+    },
+    {
+      "city": "Rabat",
+      "revenue_mad": 133716.11
+    },
+    {
+      "city": "Tanger",
+      "revenue_mad": 133550.77
+    }
+  ],
+  "sql_revenue_by_city": [
+    {
+      "city": "Casablanca",
+      "revenue_mad": 177870.29
+    },
+    {
+      "city": "Marrakech",
+      "revenue_mad": 256510.8
+    },
+    {
+      "city": "Rabat",
+      "revenue_mad": 133716.11
+    },
+    {
+      "city": "Tanger",
+      "revenue_mad": 133550.77
+    }
+  ],
+  "zone_kpi": [
+    {
+      "city": "Casablanca",
+      "zone_type": "affaires",
+      "trips": 1469,
+      "revenue_mad": 27888.76
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "gare",
+      "trips": 3191,
+      "revenue_mad": 60202.79
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "plage",
+      "trips": 1189,
+      "revenue_mad": 22429.96
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "residentiel",
+      "trips": 1342,
+      "revenue_mad": 24792.81
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "tourisme",
+      "trips": 1126,
+      "revenue_mad": 20686.45
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "universite",
+      "trips": 1160,
+      "revenue_mad": 21869.52
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "affaires",
+      "trips": 1427,
+      "revenue_mad": 27536.03
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "gare",
+      "trips": 3182,
+      "revenue_mad": 59801.33
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "plage",
+      "trips": 3239,
+      "revenue_mad": 61953.76
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "residentiel",
+      "trips": 1397,
+      "revenue_mad": 26093.95
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "tourisme",
+      "trips": 1095,
+      "revenue_mad": 20712.21
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "universite",
+      "trips": 3228,
+      "revenue_mad": 60413.52
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "affaires",
+      "trips": 1358,
+      "revenue_mad": 25666.08
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "gare",
+      "trips": 1138,
+      "revenue_mad": 21233.41
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "plage",
+      "trips": 1130,
+      "revenue_mad": 21124.25
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "residentiel",
+      "trips": 1342,
+      "revenue_mad": 25234.49
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "tourisme",
+      "trips": 1020,
+      "revenue_mad": 18822.55
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "universite",
+      "trips": 1172,
+      "revenue_mad": 21635.33
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "affaires",
+      "trips": 1410,
+      "revenue_mad": 26586.56
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "gare",
+      "trips": 1205,
+      "revenue_mad": 23111.41
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "plage",
+      "trips": 1106,
+      "revenue_mad": 21037.02
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "residentiel",
+      "trips": 1287,
+      "revenue_mad": 24039.97
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "tourisme",
+      "trips": 1024,
+      "revenue_mad": 18849.65
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "universite",
+      "trips": 1053,
+      "revenue_mad": 19926.16
+    }
+  ],
+  "trip_bands": [
+    {
+      "trip_band": "court",
+      "count": 4560
+    },
+    {
+      "trip_band": "long",
+      "count": 19725
+    },
+    {
+      "trip_band": "moyen",
+      "count": 13005
+    }
+  ],
+  "dataframe_seconds": 4.4471134469999924,
+  "sql_seconds": 0.9563739639997948,
+  "udf_seconds": 1.6965187249998053,
+  "native_expression_seconds": 0.6708762899997964,
+  "total_seconds": 17.657509354000013,
+  "physical_join": "BroadcastHashJoin",
+  "measurement_note": "Single runs, including different JVM warm-up and I/O; not a controlled benchmark."
+}

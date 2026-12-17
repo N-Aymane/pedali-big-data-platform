@@ -1,0 +1,125 @@
+{
+  "spark_version": "3.5.0",
+  "master": "spark://spark-master:7077",
+  "app_id": "app-20261129094206-0004",
+  "default_parallelism": 2,
+  "input_rows": 50000,
+  "ended_rows": 37290,
+  "revenue_by_city": [
+    {
+      "city": "Casablanca",
+      "revenue_mad": 177870.29
+    },
+    {
+      "city": "Marrakech",
+      "revenue_mad": 256510.8
+    },
+    {
+      "city": "Rabat",
+      "revenue_mad": 133716.11
+    },
+    {
+      "city": "Tanger",
+      "revenue_mad": 133550.77
+    }
+  ],
+  "average_duration": [
+    {
+      "city": "Casablanca",
+      "vehicle_type": "BIKE",
+      "avg_duration_s": 1914.3338587641867
+    },
+    {
+      "city": "Casablanca",
+      "vehicle_type": "EBIKE",
+      "avg_duration_s": 1888.018635502211
+    },
+    {
+      "city": "Casablanca",
+      "vehicle_type": "SCOOTER",
+      "avg_duration_s": 1874.1522777954763
+    },
+    {
+      "city": "Marrakech",
+      "vehicle_type": "BIKE",
+      "avg_duration_s": 1886.0340632603406
+    },
+    {
+      "city": "Marrakech",
+      "vehicle_type": "EBIKE",
+      "avg_duration_s": 1924.8257085471994
+    },
+    {
+      "city": "Marrakech",
+      "vehicle_type": "SCOOTER",
+      "avg_duration_s": 1915.2198861147613
+    },
+    {
+      "city": "Rabat",
+      "vehicle_type": "BIKE",
+      "avg_duration_s": 1875.5878889823382
+    },
+    {
+      "city": "Rabat",
+      "vehicle_type": "EBIKE",
+      "avg_duration_s": 1884.675540765391
+    },
+    {
+      "city": "Rabat",
+      "vehicle_type": "SCOOTER",
+      "avg_duration_s": 1882.8481917577797
+    },
+    {
+      "city": "Tanger",
+      "vehicle_type": "BIKE",
+      "avg_duration_s": 1903.6805614632071
+    },
+    {
+      "city": "Tanger",
+      "vehicle_type": "EBIKE",
+      "avg_duration_s": 1901.621425522834
+    },
+    {
+      "city": "Tanger",
+      "vehicle_type": "SCOOTER",
+      "avg_duration_s": 1900.65495608532
+    }
+  ],
+  "top_departures": [
+    {
+      "station": "S-MAR-003",
+      "ended_trips": 2097
+    },
+    {
+      "station": "S-MAR-002",
+      "ended_trips": 2079
+    },
+    {
+      "station": "S-CAS-001",
+      "ended_trips": 2076
+    },
+    {
+      "station": "S-MAR-001",
+      "ended_trips": 2074
+    },
+    {
+      "station": "S-MAR-005",
+      "ended_trips": 326
+    }
+  ],
+  "revenue_seconds": 4.19084630999987,
+  "total_seconds": 5.878930259000299,
+  "lineage": "(2) PythonRDD[6] at collect at /opt/pedali/src/batch_rdd.py:22 []\n |  MapPartitionsRDD[5] at mapPartitions at PythonRDD.scala:160 []\n |  ShuffledRDD[4] at partitionBy at NativeMethodAccessorImpl.java:0 []\n +-(2) PairwiseRDD[3] at reduceByKey at /opt/pedali/src/batch_rdd.py:20 []\n    |  PythonRDD[2] at reduceByKey at /opt/pedali/src/batch_rdd.py:20 []\n    |  /opt/pedali/data/trips_history.jsonl MapPartitionsRDD[1] at textFile at NativeMethodAccessorImpl.java:0 []\n    |  /opt/pedali/data/trips_history.jsonl HadoopRDD[0] at textFile at NativeMethodAccessorImpl.java:0 []",
+  "transformations": [
+    "textFile",
+    "map",
+    "filter",
+    "reduceByKey",
+    "mapValues"
+  ],
+  "actions": [
+    "collect",
+    "takeOrdered",
+    "count"
+  ]
+}

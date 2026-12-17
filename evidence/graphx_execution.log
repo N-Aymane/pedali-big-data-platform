@@ -1,0 +1,56 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/29 09:47:12 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Spark context Web UI available at http://91816c4a019b:4040
+Spark context available as 'sc' (master = spark://spark-master:7077, app id = app-20261129094712-0013).
+Spark session available as 'spark'.
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 2:>                                                          (0 + 1) / 1]                                                                                [Stage 6:>                                                          (0 + 1) / 1][Stage 6:>                  (0 + 1) / 1][Stage 7:>                  (0 + 1) / 1][Stage 7:>                                                          (0 + 1) / 1]                                                                                === GRAPHX: MODELE ORIENTE STATIONS-TRAJETS ===
+vertices=400 edges=19477
+=== STATIONS DE REFERENCE POUR SHORTEST PATHS (2 PAR VILLE) ===
+Casablanca: S-CAS-001 (VertexId=1)
+Casablanca: S-CAS-002 (VertexId=2)
+Marrakech: S-MAR-001 (VertexId=201)
+Marrakech: S-MAR-002 (VertexId=202)
+Rabat: S-RAB-001 (VertexId=101)
+Rabat: S-RAB-002 (VertexId=102)
+Tanger: S-TAN-001 (VertexId=301)
+Tanger: S-TAN-002 (VertexId=302)
+=== GRAPHX PAGERANK: 10 ITERATIONS RESET=0.15 ===
++---------+----------+-------------+------------------+------------+--------------------+
+|id       |city      |graphx_degree|graphx_pagerank   |component_id|hops_to_references  |
++---------+----------+-------------+------------------+------------+--------------------+
+|S-CAS-060|Casablanca|114          |1.2058347494590678|1           |{2 -> 1, 1 -> 2}    |
+|S-RAB-027|Rabat     |98           |1.2015148523995653|101         |{101 -> 2, 102 -> 2}|
+|S-MAR-086|Marrakech |112          |1.1994271232166887|201         |{202 -> 2, 201 -> 1}|
+|S-TAN-087|Tanger    |102          |1.185394857736706 |301         |{301 -> 2, 302 -> 1}|
+|S-MAR-079|Marrakech |100          |1.1834270550635513|201         |{202 -> 2, 201 -> 2}|
+|S-MAR-034|Marrakech |106          |1.1802381454999138|201         |{202 -> 2, 201 -> 1}|
+|S-RAB-011|Rabat     |111          |1.176808984386833 |101         |{101 -> 2, 102 -> 2}|
+|S-RAB-055|Rabat     |102          |1.1632111373388867|101         |{101 -> 1, 102 -> 2}|
+|S-MAR-081|Marrakech |104          |1.1611287963892305|201         |{202 -> 2, 201 -> 2}|
+|S-RAB-041|Rabat     |100          |1.1573080981485158|101         |{101 -> 1, 102 -> 1}|
+|S-MAR-080|Marrakech |104          |1.1562958840219815|201         |{202 -> 1, 201 -> 1}|
+|S-TAN-022|Tanger    |107          |1.155053649778777 |301         |{301 -> 1, 302 -> 1}|
++---------+----------+-------------+------------------+------------+--------------------+
+only showing top 12 rows
+
+[Stage 542:>                                                        (0 + 1) / 1]                                                                                === COMPARAISON GRAPHFRAMES / GRAPHX: MEME GRAPHE, 10 ITERATIONS ===
++---------+------+-------------+-----------------+---------------------+--------------------------+-----------------------+
+|id       |degree|graphx_degree|degree_difference|pagerank_normalized  |graphx_pagerank_normalized|pagerank_abs_difference|
++---------+------+-------------+-----------------+---------------------+--------------------------+-----------------------+
+|S-CAS-031|96    |96           |0                |0.0024162719184603605|0.0024162719184603596     |8.673617379884035E-19  |
+|S-RAB-061|95    |95           |0                |0.002310366746475065 |0.002310366746475064      |8.673617379884035E-19  |
+|S-CAS-042|108   |108          |0                |0.002647445061484125 |0.0026474450614841242     |8.673617379884035E-19  |
+|S-CAS-004|104   |104          |0                |0.0025601333436954202|0.0025601333436954194     |8.673617379884035E-19  |
+|S-CAS-061|109   |109          |0                |0.0026616435972115623|0.0026616435972115614     |8.673617379884035E-19  |
+|S-CAS-062|104   |104          |0                |0.0025202821441301184|0.0025202821441301176     |8.673617379884035E-19  |
+|S-CAS-073|107   |107          |0                |0.0025874840066771486|0.0025874840066771477     |8.673617379884035E-19  |
+|S-CAS-019|100   |100          |0                |0.002507292203458694 |0.002507292203458693      |8.673617379884035E-19  |
+|S-CAS-088|98    |98           |0                |0.0024727315630122984|0.0024727315630122975     |8.673617379884035E-19  |
+|S-CAS-026|101   |101          |0                |0.0025378749056540026|0.0025378749056540017     |8.673617379884035E-19  |
+|S-CAS-091|82    |82           |0                |0.0021394823838741424|0.0021394823838741415     |8.673617379884035E-19  |
+|S-CAS-029|95    |95           |0                |0.0023560203265790038|0.002356020326579003      |8.673617379884035E-19  |
++---------+------+-------------+-----------------+---------------------+--------------------------+-----------------------+
+only showing top 12 rows
+
+[Stage 671:>                                                        (0 + 1) / 1]                                                                                GRAPHX_RESULT_JSON {"vertices":400,"edges":19477,"components":4,"iterations":10,"reset_probability":0.15,"degree_mismatches":0,"pagerank_max_abs_difference":8.673617379884035E-19,"graphx_pagerank_seconds":2.832935247,"total_seconds":22.29739616}

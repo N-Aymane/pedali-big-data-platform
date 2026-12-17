@@ -1,0 +1,562 @@
+[
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-002",
+    "to": "S-CAS-001",
+    "vehicles": 25,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-004",
+    "to": "S-CAS-001",
+    "vehicles": 25,
+    "distance_estimate_km": 2.0
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-060",
+    "to": "S-CAS-001",
+    "vehicles": 12,
+    "distance_estimate_km": 3.4
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-055",
+    "to": "S-CAS-001",
+    "vehicles": 13,
+    "distance_estimate_km": 3.85
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-095",
+    "to": "S-CAS-001",
+    "vehicles": 13,
+    "distance_estimate_km": 5.66
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-004",
+    "to": "S-CAS-005",
+    "vehicles": 20,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-002",
+    "to": "S-CAS-005",
+    "vehicles": 20,
+    "distance_estimate_km": 2.0
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-004",
+    "to": "S-CAS-045",
+    "vehicles": 20,
+    "distance_estimate_km": 2.32
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-002",
+    "to": "S-CAS-045",
+    "vehicles": 3,
+    "distance_estimate_km": 2.99
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-002",
+    "to": "S-CAS-082",
+    "vehicles": 19,
+    "distance_estimate_km": 4.44
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-004",
+    "to": "S-CAS-085",
+    "vehicles": 14,
+    "distance_estimate_km": 4.49
+  },
+  {
+    "city": "Casablanca",
+    "period": "matin",
+    "from": "S-CAS-004",
+    "to": "S-CAS-065",
+    "vehicles": 13,
+    "distance_estimate_km": 3.4
+  },
+  {
+    "city": "Casablanca",
+    "period": "journee",
+    "from": "S-CAS-002",
+    "to": "S-CAS-001",
+    "vehicles": 25,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Casablanca",
+    "period": "journee",
+    "from": "S-CAS-065",
+    "to": "S-CAS-001",
+    "vehicles": 12,
+    "distance_estimate_km": 4.26
+  },
+  {
+    "city": "Casablanca",
+    "period": "journee",
+    "from": "S-CAS-085",
+    "to": "S-CAS-001",
+    "vehicles": 10,
+    "distance_estimate_km": 5.18
+  },
+  {
+    "city": "Casablanca",
+    "period": "journee",
+    "from": "S-CAS-100",
+    "to": "S-CAS-001",
+    "vehicles": 11,
+    "distance_estimate_km": 5.59
+  },
+  {
+    "city": "Casablanca",
+    "period": "journee",
+    "from": "S-CAS-002",
+    "to": "S-CAS-012",
+    "vehicles": 15,
+    "distance_estimate_km": 0.56
+  },
+  {
+    "city": "Casablanca",
+    "period": "journee",
+    "from": "S-CAS-002",
+    "to": "S-CAS-055",
+    "vehicles": 11,
+    "distance_estimate_km": 3.42
+  },
+  {
+    "city": "Casablanca",
+    "period": "journee",
+    "from": "S-CAS-002",
+    "to": "S-CAS-045",
+    "vehicles": 10,
+    "distance_estimate_km": 2.99
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-002",
+    "to": "S-CAS-001",
+    "vehicles": 25,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-005",
+    "to": "S-CAS-001",
+    "vehicles": 25,
+    "distance_estimate_km": 2.66
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-085",
+    "to": "S-CAS-001",
+    "vehicles": 16,
+    "distance_estimate_km": 5.18
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-100",
+    "to": "S-CAS-001",
+    "vehicles": 11,
+    "distance_estimate_km": 5.59
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-005",
+    "to": "S-CAS-004",
+    "vehicles": 40,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-002",
+    "to": "S-CAS-004",
+    "vehicles": 40,
+    "distance_estimate_km": 1.33
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-002",
+    "to": "S-CAS-021",
+    "vehicles": 15,
+    "distance_estimate_km": 1.29
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-002",
+    "to": "S-CAS-050",
+    "vehicles": 15,
+    "distance_estimate_km": 3.08
+  },
+  {
+    "city": "Casablanca",
+    "period": "soir",
+    "from": "S-CAS-002",
+    "to": "S-CAS-040",
+    "vehicles": 12,
+    "distance_estimate_km": 2.59
+  },
+  {
+    "city": "Marrakech",
+    "period": "matin",
+    "from": "S-MAR-004",
+    "to": "S-MAR-005",
+    "vehicles": 20,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Marrakech",
+    "period": "matin",
+    "from": "S-MAR-046",
+    "to": "S-MAR-005",
+    "vehicles": 13,
+    "distance_estimate_km": 2.36
+  },
+  {
+    "city": "Marrakech",
+    "period": "matin",
+    "from": "S-MAR-040",
+    "to": "S-MAR-005",
+    "vehicles": 14,
+    "distance_estimate_km": 4.03
+  },
+  {
+    "city": "Marrakech",
+    "period": "matin",
+    "from": "S-MAR-080",
+    "to": "S-MAR-005",
+    "vehicles": 11,
+    "distance_estimate_km": 5.63
+  },
+  {
+    "city": "Marrakech",
+    "period": "matin",
+    "from": "S-MAR-004",
+    "to": "S-MAR-067",
+    "vehicles": 15,
+    "distance_estimate_km": 3.95
+  },
+  {
+    "city": "Marrakech",
+    "period": "matin",
+    "from": "S-MAR-004",
+    "to": "S-MAR-055",
+    "vehicles": 14,
+    "distance_estimate_km": 2.91
+  },
+  {
+    "city": "Marrakech",
+    "period": "matin",
+    "from": "S-MAR-004",
+    "to": "S-MAR-060",
+    "vehicles": 10,
+    "distance_estimate_km": 4.32
+  },
+  {
+    "city": "Marrakech",
+    "period": "soir",
+    "from": "S-MAR-005",
+    "to": "S-MAR-004",
+    "vehicles": 40,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Marrakech",
+    "period": "soir",
+    "from": "S-MAR-021",
+    "to": "S-MAR-004",
+    "vehicles": 14,
+    "distance_estimate_km": 2.3
+  },
+  {
+    "city": "Marrakech",
+    "period": "soir",
+    "from": "S-MAR-005",
+    "to": "S-MAR-073",
+    "vehicles": 19,
+    "distance_estimate_km": 4.19
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-004",
+    "to": "S-RAB-005",
+    "vehicles": 20,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-035",
+    "to": "S-RAB-005",
+    "vehicles": 10,
+    "distance_estimate_km": 1.66
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-012",
+    "to": "S-RAB-005",
+    "vehicles": 15,
+    "distance_estimate_km": 2.07
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-030",
+    "to": "S-RAB-005",
+    "vehicles": 18,
+    "distance_estimate_km": 3.72
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-051",
+    "to": "S-RAB-005",
+    "vehicles": 14,
+    "distance_estimate_km": 3.84
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-095",
+    "to": "S-RAB-005",
+    "vehicles": 16,
+    "distance_estimate_km": 4.97
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-004",
+    "to": "S-RAB-097",
+    "vehicles": 16,
+    "distance_estimate_km": 5.35
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-004",
+    "to": "S-RAB-036",
+    "vehicles": 14,
+    "distance_estimate_km": 2.13
+  },
+  {
+    "city": "Rabat",
+    "period": "matin",
+    "from": "S-RAB-004",
+    "to": "S-RAB-060",
+    "vehicles": 14,
+    "distance_estimate_km": 4.25
+  },
+  {
+    "city": "Rabat",
+    "period": "journee",
+    "from": "S-RAB-010",
+    "to": "S-RAB-001",
+    "vehicles": 11,
+    "distance_estimate_km": 0.87
+  },
+  {
+    "city": "Rabat",
+    "period": "journee",
+    "from": "S-RAB-025",
+    "to": "S-RAB-001",
+    "vehicles": 3,
+    "distance_estimate_km": 2.88
+  },
+  {
+    "city": "Rabat",
+    "period": "journee",
+    "from": "S-RAB-055",
+    "to": "S-RAB-045",
+    "vehicles": 10,
+    "distance_estimate_km": 0.55
+  },
+  {
+    "city": "Rabat",
+    "period": "journee",
+    "from": "S-RAB-025",
+    "to": "S-RAB-045",
+    "vehicles": 3,
+    "distance_estimate_km": 1.1
+  },
+  {
+    "city": "Rabat",
+    "period": "journee",
+    "from": "S-RAB-090",
+    "to": "S-RAB-100",
+    "vehicles": 10,
+    "distance_estimate_km": 0.55
+  },
+  {
+    "city": "Rabat",
+    "period": "journee",
+    "from": "S-RAB-060",
+    "to": "S-RAB-100",
+    "vehicles": 1,
+    "distance_estimate_km": 2.21
+  },
+  {
+    "city": "Rabat",
+    "period": "soir",
+    "from": "S-RAB-005",
+    "to": "S-RAB-004",
+    "vehicles": 40,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Rabat",
+    "period": "soir",
+    "from": "S-RAB-027",
+    "to": "S-RAB-004",
+    "vehicles": 18,
+    "distance_estimate_km": 2.28
+  },
+  {
+    "city": "Tanger",
+    "period": "matin",
+    "from": "S-TAN-004",
+    "to": "S-TAN-005",
+    "vehicles": 20,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Tanger",
+    "period": "matin",
+    "from": "S-TAN-036",
+    "to": "S-TAN-005",
+    "vehicles": 16,
+    "distance_estimate_km": 1.75
+  },
+  {
+    "city": "Tanger",
+    "period": "matin",
+    "from": "S-TAN-020",
+    "to": "S-TAN-005",
+    "vehicles": 17,
+    "distance_estimate_km": 3.5
+  },
+  {
+    "city": "Tanger",
+    "period": "matin",
+    "from": "S-TAN-052",
+    "to": "S-TAN-005",
+    "vehicles": 15,
+    "distance_estimate_km": 3.36
+  },
+  {
+    "city": "Tanger",
+    "period": "matin",
+    "from": "S-TAN-061",
+    "to": "S-TAN-005",
+    "vehicles": 14,
+    "distance_estimate_km": 4.2
+  },
+  {
+    "city": "Tanger",
+    "period": "matin",
+    "from": "S-TAN-004",
+    "to": "S-TAN-035",
+    "vehicles": 13,
+    "distance_estimate_km": 1.75
+  },
+  {
+    "city": "Tanger",
+    "period": "matin",
+    "from": "S-TAN-004",
+    "to": "S-TAN-030",
+    "vehicles": 12,
+    "distance_estimate_km": 3.12
+  },
+  {
+    "city": "Tanger",
+    "period": "matin",
+    "from": "S-TAN-004",
+    "to": "S-TAN-015",
+    "vehicles": 10,
+    "distance_estimate_km": 0.86
+  },
+  {
+    "city": "Tanger",
+    "period": "journee",
+    "from": "S-TAN-050",
+    "to": "S-TAN-040",
+    "vehicles": 10,
+    "distance_estimate_km": 0.54
+  },
+  {
+    "city": "Tanger",
+    "period": "soir",
+    "from": "S-TAN-005",
+    "to": "S-TAN-004",
+    "vehicles": 40,
+    "distance_estimate_km": 0.67
+  },
+  {
+    "city": "Tanger",
+    "period": "soir",
+    "from": "S-TAN-025",
+    "to": "S-TAN-004",
+    "vehicles": 12,
+    "distance_estimate_km": 1.27
+  },
+  {
+    "city": "Tanger",
+    "period": "soir",
+    "from": "S-TAN-057",
+    "to": "S-TAN-004",
+    "vehicles": 15,
+    "distance_estimate_km": 3.36
+  },
+  {
+    "city": "Tanger",
+    "period": "soir",
+    "from": "S-TAN-065",
+    "to": "S-TAN-004",
+    "vehicles": 11,
+    "distance_estimate_km": 3.31
+  },
+  {
+    "city": "Tanger",
+    "period": "soir",
+    "from": "S-TAN-005",
+    "to": "S-TAN-085",
+    "vehicles": 11,
+    "distance_estimate_km": 4.32
+  },
+  {
+    "city": "Tanger",
+    "period": "soir",
+    "from": "S-TAN-005",
+    "to": "S-TAN-080",
+    "vehicles": 10,
+    "distance_estimate_km": 5.46
+  }
+]

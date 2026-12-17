@@ -1,0 +1,5 @@
+pyspark==3.5.0
+kafka-python-ng==2.2.3
+boto3==1.44.13
+# GraphFrames est charge via le JAR spark-packages 0.8.4-spark3.5-s_2.12.
+# Delta et Kafka connecteur: voir scripts/run_streaming.sh.

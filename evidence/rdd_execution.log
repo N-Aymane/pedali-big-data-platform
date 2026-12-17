@@ -1,0 +1,170 @@
+26/11/29 09:42:05 INFO SparkContext: Running Spark version 3.5.0
+26/11/29 09:42:05 INFO SparkContext: OS info Linux, 6.6.114.1-microsoft-standard-WSL2, amd64
+26/11/29 09:42:05 INFO SparkContext: Java version 17.0.8.1
+26/11/29 09:42:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/29 09:42:05 INFO ResourceUtils: ==============================================================
+26/11/29 09:42:05 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/29 09:42:05 INFO ResourceUtils: ==============================================================
+26/11/29 09:42:05 INFO SparkContext: Submitted application: Pedali-RDD
+26/11/29 09:42:05 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/29 09:42:05 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/11/29 09:42:05 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/29 09:42:05 INFO SecurityManager: Changing view acls to: jovyan
+26/11/29 09:42:05 INFO SecurityManager: Changing modify acls to: jovyan
+26/11/29 09:42:05 INFO SecurityManager: Changing view acls groups to: 
+26/11/29 09:42:05 INFO SecurityManager: Changing modify acls groups to: 
+26/11/29 09:42:05 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/11/29 09:42:06 INFO Utils: Successfully started service 'sparkDriver' on port 41165.
+26/11/29 09:42:06 INFO SparkEnv: Registering MapOutputTracker
+26/11/29 09:42:06 INFO SparkEnv: Registering BlockManagerMaster
+26/11/29 09:42:06 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/29 09:42:06 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/29 09:42:06 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/29 09:42:06 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ec6348f6-a167-416c-b797-efab50ee4ca1
+26/11/29 09:42:06 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/29 09:42:06 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/29 09:42:06 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/29 09:42:06 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/29 09:42:06 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/29 09:42:06 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.5:7077 after 19 ms (0 ms spent in bootstraps)
+26/11/29 09:42:06 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261129094206-0004
+26/11/29 09:42:06 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129094206-0004/0 on worker-20261129094042-172.18.0.4-43507 (172.18.0.4:43507) with 1 core(s)
+26/11/29 09:42:06 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129094206-0004/0 on hostPort 172.18.0.4:43507 with 1 core(s), 1024.0 MiB RAM
+26/11/29 09:42:06 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129094206-0004/1 on worker-20261129094043-172.18.0.9-33607 (172.18.0.9:33607) with 1 core(s)
+26/11/29 09:42:06 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129094206-0004/1 on hostPort 172.18.0.9:33607 with 1 core(s), 1024.0 MiB RAM
+26/11/29 09:42:06 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44497.
+26/11/29 09:42:06 INFO NettyBlockTransferService: Server created on 91816c4a019b:44497
+26/11/29 09:42:06 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/29 09:42:06 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 91816c4a019b, 44497, None)
+26/11/29 09:42:06 INFO BlockManagerMasterEndpoint: Registering block manager 91816c4a019b:44497 with 434.4 MiB RAM, BlockManagerId(driver, 91816c4a019b, 44497, None)
+26/11/29 09:42:06 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 91816c4a019b, 44497, None)
+26/11/29 09:42:06 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 91816c4a019b, 44497, None)
+26/11/29 09:42:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129094206-0004/1 is now RUNNING
+26/11/29 09:42:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129094206-0004/0 is now RUNNING
+26/11/29 09:42:06 INFO SingleEventLogFileWriter: Logging events to file:/opt/pedali/evidence/eventlogs/app-20261129094206-0004.inprogress
+26/11/29 09:42:06 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+{
+  "spark_version": "3.5.0",
+  "master": "spark://spark-master:7077",
+  "app_id": "app-20261129094206-0004",
+  "default_parallelism": 2,
+  "input_rows": 50000,
+  "ended_rows": 37290,
+  "revenue_by_city": [
+    {
+      "city": "Casablanca",
+      "revenue_mad": 177870.29
+    },
+    {
+      "city": "Marrakech",
+      "revenue_mad": 256510.8
+    },
+    {
+      "city": "Rabat",
+      "revenue_mad": 133716.11
+    },
+    {
+      "city": "Tanger",
+      "revenue_mad": 133550.77
+    }
+  ],
+  "average_duration": [
+    {
+      "city": "Casablanca",
+      "vehicle_type": "BIKE",
+      "avg_duration_s": 1914.3338587641867
+    },
+    {
+      "city": "Casablanca",
+      "vehicle_type": "EBIKE",
+      "avg_duration_s": 1888.018635502211
+    },
+    {
+      "city": "Casablanca",
+      "vehicle_type": "SCOOTER",
+      "avg_duration_s": 1874.1522777954763
+    },
+    {
+      "city": "Marrakech",
+      "vehicle_type": "BIKE",
+      "avg_duration_s": 1886.0340632603406
+    },
+    {
+      "city": "Marrakech",
+      "vehicle_type": "EBIKE",
+      "avg_duration_s": 1924.8257085471994
+    },
+    {
+      "city": "Marrakech",
+      "vehicle_type": "SCOOTER",
+      "avg_duration_s": 1915.2198861147613
+    },
+    {
+      "city": "Rabat",
+      "vehicle_type": "BIKE",
+      "avg_duration_s": 1875.5878889823382
+    },
+    {
+      "city": "Rabat",
+      "vehicle_type": "EBIKE",
+      "avg_duration_s": 1884.675540765391
+    },
+    {
+      "city": "Rabat",
+      "vehicle_type": "SCOOTER",
+      "avg_duration_s": 1882.8481917577797
+    },
+    {
+      "city": "Tanger",
+      "vehicle_type": "BIKE",
+      "avg_duration_s": 1903.6805614632071
+    },
+    {
+      "city": "Tanger",
+      "vehicle_type": "EBIKE",
+      "avg_duration_s": 1901.621425522834
+    },
+    {
+      "city": "Tanger",
+      "vehicle_type": "SCOOTER",
+      "avg_duration_s": 1900.65495608532
+    }
+  ],
+  "top_departures": [
+    {
+      "station": "S-MAR-003",
+      "ended_trips": 2097
+    },
+    {
+      "station": "S-MAR-002",
+      "ended_trips": 2079
+    },
+    {
+      "station": "S-CAS-001",
+      "ended_trips": 2076
+    },
+    {
+      "station": "S-MAR-001",
+      "ended_trips": 2074
+    },
+    {
+      "station": "S-MAR-005",
+      "ended_trips": 326
+    }
+  ],
+  "revenue_seconds": 4.19084630999987,
+  "total_seconds": 5.878930259000299,
+  "lineage": "(2) PythonRDD[6] at collect at /opt/pedali/src/batch_rdd.py:22 []\n |  MapPartitionsRDD[5] at mapPartitions at PythonRDD.scala:160 []\n |  ShuffledRDD[4] at partitionBy at NativeMethodAccessorImpl.java:0 []\n +-(2) PairwiseRDD[3] at reduceByKey at /opt/pedali/src/batch_rdd.py:20 []\n    |  PythonRDD[2] at reduceByKey at /opt/pedali/src/batch_rdd.py:20 []\n    |  /opt/pedali/data/trips_history.jsonl MapPartitionsRDD[1] at textFile at NativeMethodAccessorImpl.java:0 []\n    |  /opt/pedali/data/trips_history.jsonl HadoopRDD[0] at textFile at NativeMethodAccessorImpl.java:0 []",
+  "transformations": [
+    "textFile",
+    "map",
+    "filter",
+    "reduceByKey",
+    "mapValues"
+  ],
+  "actions": [
+    "collect",
+    "takeOrdered",
+    "count"
+  ]
+}

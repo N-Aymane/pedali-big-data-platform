@@ -1,0 +1,16 @@
+Source: exports Parquet produits par Scala GraphX, lake/gold/graph_analysis/graphx
+400 sommets ; 19477 aretes ; 4 composantes ; 10 iterations PageRank.
+station       ville          degre       PageRank
+S-CAS-060     Casablanca        114    1.2058347495
+S-RAB-027     Rabat              98    1.2015148524
+S-MAR-086     Marrakech         112    1.1994271232
+S-TAN-087     Tanger            102    1.1853948577
+S-MAR-079     Marrakech         100    1.1834270551
+S-MAR-034     Marrakech         106    1.1802381455
+S-RAB-011     Rabat             111    1.1768089844
+S-RAB-055     Rabat             102    1.1632111373
+
+Comparaison sur les memes 400 stations :
+Ecarts de degre : 0
+Ecart maximal PageRank normalise : 8.673617e-19
+PageRank GraphX : 2.833 s

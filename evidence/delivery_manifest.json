@@ -1,0 +1,178 @@
+{
+  "project": "Pedali.ma - plateforme Big Data",
+  "authors": [
+    "CHROROU Mohamed",
+    "NAOURI Aymane"
+  ],
+  "report_pages": 10,
+  "screenshot_count": 25,
+  "categories": {
+    "Spark Master et deux Workers": [
+      "01_spark_master.png",
+      "00_active_spark_worker.png",
+      "00_docker_desktop.png"
+    ],
+    "DAG et stages Spark UI": [
+      "03_rdd_dag_stages.png",
+      "06_sql_dag_stages.png"
+    ],
+    "explain(True)": [
+      "05_sql_explain_full.png",
+      "05_sql_physical_plan.png"
+    ],
+    "Micro-batches console": [
+      "07_console_microbatches.png"
+    ],
+    "Bronze, Silver et Gold": [
+      "18_mc_lake_layers.png",
+      "20_live_lake_layers.png",
+      "02_lake_bucket.png"
+    ],
+    "Historique Delta Gold": [
+      "09_delta_history.png",
+      "19_gold_kpi.png"
+    ],
+    "Consumer group Kafka": [
+      "08_kafka_consumer_groups.png",
+      "16_checkpoint_recovery.png"
+    ],
+    "GraphFrames, GraphX et Parquet": [
+      "10_graphframes_model_motifs.png",
+      "11_graph_model.png",
+      "12_graph_motifs.png",
+      "13_graphx_summary.png",
+      "14_rebalance_routes.png",
+      "14_rebalance_summary.png",
+      "15_parquet_exports.png",
+      "17_network_casablanca.png",
+      "09_graphx_pagerank_comparison.png"
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "00_active_spark_worker.png",
+      "sha256": "2f071eabde19f0a5387001d7147ff8babcbf6270dd32af10adedf10cdde9b11b",
+      "bytes": 196319
+    },
+    {
+      "file": "00_docker_desktop.png",
+      "sha256": "a8b98498398d81f8a5ec354cc94950e8bbee579dcff21bd3e270e2a8dcd210d9",
+      "bytes": 108408
+    },
+    {
+      "file": "01_spark_master.png",
+      "sha256": "65b8e0fb6399746bd53bedf18da97801477e9e4edd403b45634f35c72c8ab454",
+      "bytes": 99920
+    },
+    {
+      "file": "02_lake_bucket.png",
+      "sha256": "8d96e3d7d0c21cb18fef790a8962ab6cab5323e16539bd86f682ee7d65ac4e0c",
+      "bytes": 44530
+    },
+    {
+      "file": "03_rdd_dag_stages.png",
+      "sha256": "a38f75bc92dad6877a471d1ef5c3b1b9d902cc8c1e38b5dd1446555d314c8c9e",
+      "bytes": 74335
+    },
+    {
+      "file": "04_rdd_results.png",
+      "sha256": "b1488eba9f8ca6a3cef82e2e1be7ab11ce6285443e95bf133b1f8adde93bd179",
+      "bytes": 49747
+    },
+    {
+      "file": "05_sql_explain_full.png",
+      "sha256": "5bad3a527ac92fd28349b7cc3afebce343aaec8f08b0dd68745a3612b6f69d0a",
+      "bytes": 303846
+    },
+    {
+      "file": "05_sql_physical_plan.png",
+      "sha256": "88b28c13787a511b54d63c0c1e5a2106b36542a0569b7f7b6655131cfb4eb93d",
+      "bytes": 148492
+    },
+    {
+      "file": "06_sql_dag_stages.png",
+      "sha256": "3c70d8325dbc8f0b6115f38a11729441cb907630766784f3d25efba3b4d83557",
+      "bytes": 130526
+    },
+    {
+      "file": "07_console_microbatches.png",
+      "sha256": "fd516f0afd3a0979f4475dc4d025ef3854bf5d70cb8c68dd2e8037f18aba6cf3",
+      "bytes": 170226
+    },
+    {
+      "file": "08_kafka_consumer_groups.png",
+      "sha256": "e4661a98670687bb32d557a374a9d59a64a7480d6c843047010725c8674f2206",
+      "bytes": 112351
+    },
+    {
+      "file": "09_delta_history.png",
+      "sha256": "9012511d666bbf663bd499b328940cd8d86798f3e31e05d29a9379deeb33387d",
+      "bytes": 143031
+    },
+    {
+      "file": "09_graphx_pagerank_comparison.png",
+      "sha256": "addd42efc89974f24b440ae6537c8a5fe47eadd41bdb2118fb6f45479d1c1527",
+      "bytes": 308612
+    },
+    {
+      "file": "10_graphframes_model_motifs.png",
+      "sha256": "1251742b6dbf051b205f8563f2d5fc055a65c3e637822dd8ddb37ed1ac1dd468",
+      "bytes": 1149689
+    },
+    {
+      "file": "11_graph_model.png",
+      "sha256": "66503ddf7e2dc47521639a8e51facd1865f04888860a445921b68929fc18eb4e",
+      "bytes": 34610
+    },
+    {
+      "file": "12_graph_motifs.png",
+      "sha256": "a97d6dae9bf20f23c2166073bfcb98046db64d846cdd83c40b804d24d034ac4b",
+      "bytes": 128722
+    },
+    {
+      "file": "13_graphx_summary.png",
+      "sha256": "89b9e05b36d189d985e5aae32592422898b5043babbfd695f242af0504bd2ced",
+      "bytes": 124338
+    },
+    {
+      "file": "14_rebalance_routes.png",
+      "sha256": "eba0de2a5d31ebe89ae2c03dcb26e0c3a2b05f4017eb2619230063919e1bd128",
+      "bytes": 105492
+    },
+    {
+      "file": "14_rebalance_summary.png",
+      "sha256": "f710fe821008cd85c5c917596396ae5a6abb526b7c31a738be78fe0a758149f8",
+      "bytes": 147976
+    },
+    {
+      "file": "15_parquet_exports.png",
+      "sha256": "b593051ccb811d7f661431c584fd55951734c51cc235e1e05b471ea575cb6456",
+      "bytes": 153966
+    },
+    {
+      "file": "16_checkpoint_recovery.png",
+      "sha256": "1d28ce636a74c4e261ec142e8c406323780640842cd9d250753ac05f5ccce6b1",
+      "bytes": 103838
+    },
+    {
+      "file": "17_network_casablanca.png",
+      "sha256": "40a2235a27fbbb4e13805c1b7ec8ff89b6259198e67086b6fbebb80ffecf0a35",
+      "bytes": 55401
+    },
+    {
+      "file": "18_mc_lake_layers.png",
+      "sha256": "02c04c87786444d65079a6a963fde5d46361935fc0457444b7208890cf430017",
+      "bytes": 185463
+    },
+    {
+      "file": "19_gold_kpi.png",
+      "sha256": "b93f85dd1459444c4a3c60c1b432ed3bd1c7bd9297c6810854939106f9cb0540",
+      "bytes": 151518
+    },
+    {
+      "file": "20_live_lake_layers.png",
+      "sha256": "936b4af37b6f2707c3bd383c341260a31841d7d6ed7d4a3075bb2378a1e39236",
+      "bytes": 65620
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+26/11/29 09:46:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/29 09:46:21 INFO SparkContext: Running Spark version 3.5.0
+26/11/29 09:46:21 INFO SparkContext: OS info Linux, 6.6.114.1-microsoft-standard-WSL2, amd64
+26/11/29 09:46:21 INFO SparkContext: Java version 17.0.8.1
+26/11/29 09:46:21 INFO ResourceUtils: ==============================================================
+26/11/29 09:46:21 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/29 09:46:21 INFO ResourceUtils: ==============================================================
+26/11/29 09:46:21 INFO SparkContext: Submitted application: Pedali-GraphFrames
+26/11/29 09:46:21 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/29 09:46:21 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/11/29 09:46:21 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/29 09:46:21 INFO SecurityManager: Changing view acls to: jovyan
+26/11/29 09:46:21 INFO SecurityManager: Changing modify acls to: jovyan
+26/11/29 09:46:21 INFO SecurityManager: Changing view acls groups to: 
+26/11/29 09:46:21 INFO SecurityManager: Changing modify acls groups to: 
+26/11/29 09:46:21 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/11/29 09:46:21 INFO Utils: Successfully started service 'sparkDriver' on port 35431.
+26/11/29 09:46:21 INFO SparkEnv: Registering MapOutputTracker
+26/11/29 09:46:21 INFO SparkEnv: Registering BlockManagerMaster
+26/11/29 09:46:21 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/29 09:46:21 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/29 09:46:21 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/29 09:46:21 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-73b0953e-1daa-4746-98c8-95f1d6a5755e
+26/11/29 09:46:21 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/29 09:46:21 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/29 09:46:21 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/29 09:46:21 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/29 09:46:21 INFO SparkContext: Added JAR file:///opt/pedali/lib/graphframes-0.8.4-spark3.5-s_2.12.jar at spark://91816c4a019b:35431/jars/graphframes-0.8.4-spark3.5-s_2.12.jar with timestamp 1795945581463
+26/11/29 09:46:21 INFO SparkContext: Added file file:///opt/pedali/lib/graphframes-0.8.4-spark3.5-s_2.12.jar at spark://91816c4a019b:35431/files/graphframes-0.8.4-spark3.5-s_2.12.jar with timestamp 1795945581463
+26/11/29 09:46:21 INFO Utils: Copying /opt/pedali/lib/graphframes-0.8.4-spark3.5-s_2.12.jar to /tmp/spark-d7104a1f-3cec-450b-b17b-26fca623f433/userFiles-1a1482ce-243d-4346-8bca-05b1874b53ad/graphframes-0.8.4-spark3.5-s_2.12.jar
+26/11/29 09:46:22 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/29 09:46:22 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.5:7077 after 22 ms (0 ms spent in bootstraps)
+26/11/29 09:46:22 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261129094622-0011
+26/11/29 09:46:22 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129094622-0011/0 on worker-20261129094612-172.18.0.9-35591 (172.18.0.9:35591) with 1 core(s)
+26/11/29 09:46:22 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129094622-0011/0 on hostPort 172.18.0.9:35591 with 1 core(s), 1024.0 MiB RAM
+26/11/29 09:46:22 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129094622-0011/1 on worker-20261129094612-172.18.0.4-43603 (172.18.0.4:43603) with 1 core(s)
+26/11/29 09:46:22 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129094622-0011/1 on hostPort 172.18.0.4:43603 with 1 core(s), 1024.0 MiB RAM
+26/11/29 09:46:22 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42673.
+26/11/29 09:46:22 INFO NettyBlockTransferService: Server created on 91816c4a019b:42673
+26/11/29 09:46:22 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/29 09:46:22 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 91816c4a019b, 42673, None)
+26/11/29 09:46:22 INFO BlockManagerMasterEndpoint: Registering block manager 91816c4a019b:42673 with 434.4 MiB RAM, BlockManagerId(driver, 91816c4a019b, 42673, None)
+26/11/29 09:46:22 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 91816c4a019b, 42673, None)
+26/11/29 09:46:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 91816c4a019b, 42673, None)
+26/11/29 09:46:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129094622-0011/1 is now RUNNING
+26/11/29 09:46:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129094622-0011/0 is now RUNNING
+26/11/29 09:46:22 INFO SingleEventLogFileWriter: Logging events to file:/opt/pedali/evidence/eventlogs/app-20261129094622-0011.inprogress
+26/11/29 09:46:22 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+=== MODELE DU GRAPHE ===
+root
+ |-- id: string (nullable = true)
+ |-- name: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- district: string (nullable = true)
+ |-- zone_type: string (nullable = true)
+ |-- capacity: integer (nullable = true)
+ |-- lat: double (nullable = true)
+ |-- lon: double (nullable = true)
+ |-- vertex_id: long (nullable = true)
+
+root
+ |-- src: string (nullable = true)
+ |-- dst: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- period: string (nullable = false)
+ |-- weight: long (nullable = false)
+ |-- avg_duration_s: double (nullable = true)
+ |-- avg_distance_km: double (nullable = true)
+
++----------+--------+-----+
+|city      |vertices|edges|
++----------+--------+-----+
+|Tanger    |100     |4737 |
+|Marrakech |100     |4973 |
+|Rabat     |100     |4789 |
+|Casablanca|100     |4978 |
++----------+--------+-----+
+
+=== MOTIFS ALLERS-RETOURS (find) ===
++---------+---------+----------+---------+------------+
+|a        |b        |city      |out_trips|return_trips|
++---------+---------+----------+---------+------------+
+|S-CAS-004|S-CAS-005|Casablanca|251      |249         |
+|S-TAN-004|S-TAN-005|Tanger    |251      |250         |
+|S-RAB-004|S-RAB-005|Rabat     |250      |250         |
+|S-MAR-004|S-MAR-005|Marrakech |249      |252         |
++---------+---------+----------+---------+------------+
+
+=== BOUCLE TOURISTIQUE MARRAKECH (find) ===
++---------+---------+---------+---------+----+----+----+
+|a        |b        |c        |city     |ab  |bc  |ca  |
++---------+---------+---------+---------+----+----+----+
+|S-MAR-001|S-MAR-002|S-MAR-003|Marrakech|2002|2001|2002|
++---------+---------+---------+---------+----+----+----+
+
+=== DEGRES ET PAGERANK GRAPHFRAMES ===
++---------+------+----------------------+----------+----------+-----------+--------+-------+-------+---------+------------------+---------------------+
+|id       |degree|name                  |city      |district  |zone_type  |capacity|lat    |lon    |vertex_id|pagerank          |pagerank_normalized  |
++---------+------+----------------------+----------+----------+-----------+--------+-------+-------+---------+------------------+---------------------+
+|S-CAS-060|114   |Casablanca station 060|Casablanca|Quartier 6|tourisme   |20      |33.5431|-7.5838|60       |1.2058347494590678|0.0030145868736476704|
+|S-RAB-027|98    |Rabat station 027     |Rabat     |Quartier 3|plage      |30      |34.0329|-6.8596|127      |1.2015148523995653|0.0030037871309989144|
+|S-MAR-086|112   |Marrakech station 086 |Marrakech |Quartier 9|universite |25      |31.6355|-7.9631|286      |1.1994271232166887|0.0029985678080417227|
+|S-TAN-087|102   |Tanger station 087    |Tanger    |Quartier 9|plage      |30      |35.7715|-5.816 |387      |1.185394857736706 |0.002963487144341766 |
+|S-MAR-079|100   |Marrakech station 079 |Marrakech |Quartier 8|gare       |40      |31.6535|-7.9691|279      |1.1834270550635513|0.002958567637658879 |
+|S-MAR-034|106   |Marrakech station 034 |Marrakech |Quartier 4|affaires   |40      |31.6235|-7.9931|234      |1.1802381454999138|0.0029505953637497854|
+|S-RAB-011|111   |Rabat station 011     |Rabat     |Quartier 2|residentiel|25      |33.9969|-6.8656|111      |1.176808984386833 |0.0029420224609670834|
+|S-RAB-055|102   |Rabat station 055     |Rabat     |Quartier 6|gare       |20      |34.0209|-6.8416|155      |1.1632111373388867|0.0029080278433472177|
+|S-MAR-081|104   |Marrakech station 081 |Marrakech |Quartier 9|plage      |25      |31.6055|-7.9631|281      |1.1611287963892305|0.002902821990973077 |
+|S-RAB-041|100   |Rabat station 041     |Rabat     |Quartier 5|residentiel|25      |33.9969|-6.8476|141      |1.1573080981485158|0.0028932702453712904|
++---------+------+----------------------+----------+----------+-----------+--------+-------+-------+---------+------------------+---------------------+
+only showing top 10 rows
+
+=== STATIONS A REEQUILIBRER: SOLDE/CAPACITE <= -0.5 ===
++---------+-------+--------+----------+----------------------+----------+----------+-----------+--------+-------+-------+---------+----+--------------+------------------+---------------------+----------------+
+|id       |period |arrivals|departures|name                  |city      |district  |zone_type  |capacity|lat    |lon    |vertex_id|net |capacity_ratio|pagerank          |pagerank_normalized  |action          |
++---------+-------+--------+----------+----------------------+----------+----------+-----------+--------+-------+-------+---------+----+--------------+------------------+---------------------+----------------+
+|S-CAS-001|matin  |30      |951       |Casablanca station 001|Casablanca|Quartier 1|gare       |25      |33.5491|-7.6198|1        |-921|-36.84        |0.9814735988172156|0.0024536839970430396|REAPPROVISIONNER|
+|S-CAS-001|soir   |21      |605       |Casablanca station 001|Casablanca|Quartier 1|gare       |25      |33.5491|-7.6198|1        |-584|-23.36        |0.9814735988172156|0.0024536839970430396|REAPPROVISIONNER|
+|S-CAS-001|journee|16      |520       |Casablanca station 001|Casablanca|Quartier 1|gare       |25      |33.5491|-7.6198|1        |-504|-20.16        |0.9814735988172156|0.0024536839970430396|REAPPROVISIONNER|
+|S-RAB-005|matin  |21      |286       |Rabat station 005     |Rabat     |Quartier 1|residentiel|20      |34.0209|-6.8716|105      |-265|-13.25        |1.0296882023734586|0.0025742205059336473|REAPPROVISIONNER|
+|S-MAR-005|matin  |30      |284       |Marrakech station 005 |Marrakech |Quartier 1|residentiel|20      |31.6295|-8.0111|205      |-254|-12.7         |1.0106252834209613|0.002526563208552404 |REAPPROVISIONNER|
+|S-CAS-005|matin  |35      |276       |Casablanca station 005|Casablanca|Quartier 1|residentiel|20      |33.5731|-7.6198|5        |-241|-12.05        |1.1249712961851412|0.002812428240462854 |REAPPROVISIONNER|
+|S-TAN-005|matin  |41      |273       |Tanger station 005    |Tanger    |Quartier 1|residentiel|20      |35.7595|-5.864 |305      |-232|-11.6         |1.1038729168336552|0.002759682292084139 |REAPPROVISIONNER|
+|S-TAN-004|soir   |13      |274       |Tanger station 004    |Tanger    |Quartier 1|affaires   |40      |35.7535|-5.864 |304      |-261|-6.525        |1.004172507412315 |0.002510431268530788 |REAPPROVISIONNER|
+|S-RAB-004|soir   |15      |269       |Rabat station 004     |Rabat     |Quartier 1|affaires   |40      |34.0149|-6.8716|104      |-254|-6.35         |1.03774510224299  |0.0025943627556074757|REAPPROVISIONNER|
+|S-MAR-004|soir   |20      |265       |Marrakech station 004 |Marrakech |Quartier 1|affaires   |40      |31.6235|-8.0111|204      |-245|-6.125        |1.0525463115116038|0.00263136577877901  |REAPPROVISIONNER|
+|S-CAS-004|soir   |20      |260       |Casablanca station 004|Casablanca|Quartier 1|affaires   |40      |33.5671|-7.6198|4        |-240|-6.0          |1.0240533374781677|0.0025601333436954202|REAPPROVISIONNER|
+|S-CAS-045|matin  |18      |41        |Casablanca station 045|Casablanca|Quartier 5|plage      |20      |33.5731|-7.5958|45       |-23 |-1.15         |0.9163346732278685|0.002290836683069672 |REAPPROVISIONNER|
+|S-CAS-050|soir   |13      |28        |Casablanca station 050|Casablanca|Quartier 5|universite |20      |33.5431|-7.5898|50       |-15 |-0.75         |0.8594685160226749|0.002148671290056688 |REAPPROVISIONNER|
+|S-CAS-085|matin  |24      |38        |Casablanca station 085|Casablanca|Quartier 9|gare       |20      |33.5731|-7.5718|85       |-14 |-0.7          |1.0600037085099607|0.0026500092712749028|REAPPROVISIONNER|
+|S-MAR-055|matin  |22      |36        |Marrakech station 055 |Marrakech |Quartier 6|gare       |20      |31.6295|-7.9811|255      |-14 |-0.7          |1.035102763466592 |0.0025877569086664807|REAPPROVISIONNER|
++---------+-------+--------+----------+----------------------+----------+----------+-----------+--------+-------+-------+---------+----+--------------+------------------+---------------------+----------------+
+only showing top 15 rows
+
+{
+  "app_id": "app-20261129094622-0011",
+  "vertices": 400,
+  "edges": 19477,
+  "orphan_edges_removed": 0,
+  "self_loop_trips": 290,
+  "cities": [
+    {
+      "city": "Tanger",
+      "vertices": 100,
+      "edges": 4737
+    },
+    {
+      "city": "Marrakech",
+      "vertices": 100,
+      "edges": 4973
+    },
+    {
+      "city": "Rabat",
+      "vertices": 100,
+      "edges": 4789
+    },
+    {
+      "city": "Casablanca",
+      "vertices": 100,
+      "edges": 4978
+    }
+  ],
+  "reciprocal_motifs": 4,
+  "triangle_motifs": 1,
+  "tourist_loop_found": true,
+  "drain_station": [
+    {
+      "id": "S-CAS-001",
+      "period": "journee",
+      "arrivals": 16,
+      "departures": 520,
+      "name": "Casablanca station 001",
+      "city": "Casablanca",
+      "district": "Quartier 1",
+      "zone_type": "gare",
+      "capacity": 25,
+      "lat": 33.5491,
+      "lon": -7.6198,
+      "vertex_id": 1,
+      "net": -504,
+      "capacity_ratio": -20.16,
+      "pagerank": 0.9814735988172156,
+      "pagerank_normalized": 0.0024536839970430396,
+      "action": "REAPPROVISIONNER"
+    },
+    {
+      "id": "S-CAS-001",
+      "period": "matin",
+      "arrivals": 30,
+      "departures": 951,
+      "name": "Casablanca station 001",
+      "city": "Casablanca",
+      "district": "Quartier 1",
+      "zone_type": "gare",
+      "capacity": 25,
+      "lat": 33.5491,
+      "lon": -7.6198,
+      "vertex_id": 1,
+      "net": -921,
+      "capacity_ratio": -36.84,
+      "pagerank": 0.9814735988172156,
+      "pagerank_normalized": 0.0024536839970430396,
+      "action": "REAPPROVISIONNER"
+    },
+    {
+      "id": "S-CAS-001",
+      "period": "soir",
+      "arrivals": 21,
+      "departures": 605,
+      "name": "Casablanca station 001",
+      "city": "Casablanca",
+      "district": "Quartier 1",
+      "zone_type": "gare",
+      "capacity": 25,
+      "lat": 33.5491,
+      "lon": -7.6198,
+      "vertex_id": 1,
+      "net": -584,
+      "capacity_ratio": -23.36,
+      "pagerank": 0.9814735988172156,
+      "pagerank_normalized": 0.0024536839970430396,
+      "action": "REAPPROVISIONNER"
+    }
+  ],
+  "commute_corridors": [
+    {
+      "src": "S-CAS-005",
+      "dst": "S-CAS-004",
+      "city": "Casablanca",
+      "period": "matin",
+      "weight": 249,
+      "avg_duration_s": 1874.6626506024097,
+      "avg_distance_km": 6.1216064257028115
+    },
+    {
+      "src": "S-CAS-004",
+      "dst": "S-CAS-005",
+      "city": "Casablanca",
+      "period": "soir",
+      "weight": 251,
+      "avg_duration_s": 1857.8525896414342,
+      "avg_distance_km": 6.0133864541832684
+    }
+  ],
+  "top_pagerank": [
+    {
+      "id": "S-CAS-060",
+      "degree": 114,
+      "name": "Casablanca station 060",
+      "city": "Casablanca",
+      "district": "Quartier 6",
+      "zone_type": "tourisme",
+      "capacity": 20,
+      "lat": 33.5431,
+      "lon": -7.5838,
+      "vertex_id": 60,
+      "pagerank": 1.2058347494590678,
+      "pagerank_normalized": 0.0030145868736476704
+    },
+    {
+      "id": "S-RAB-027",
+      "degree": 98,
+      "name": "Rabat station 027",
+      "city": "Rabat",
+      "district": "Quartier 3",
+      "zone_type": "plage",
+      "capacity": 30,
+      "lat": 34.0329,
+      "lon": -6.8596,
+      "vertex_id": 127,
+      "pagerank": 1.2015148523995653,
+      "pagerank_normalized": 0.0030037871309989144
+    },
+    {
+      "id": "S-MAR-086",
+      "degree": 112,
+      "name": "Marrakech station 086",
+      "city": "Marrakech",
+      "district": "Quartier 9",
+      "zone_type": "universite",
+      "capacity": 25,
+      "lat": 31.6355,
+      "lon": -7.9631,
+      "vertex_id": 286,
+      "pagerank": 1.1994271232166887,
+      "pagerank_normalized": 0.0029985678080417227
+    },
+    {
+      "id": "S-TAN-087",
+      "degree": 102,
+      "name": "Tanger station 087",
+      "city": "Tanger",
+      "district": "Quartier 9",
+      "zone_type": "plage",
+      "capacity": 30,
+      "lat": 35.7715,
+      "lon": -5.816,
+      "vertex_id": 387,
+      "pagerank": 1.185394857736706,
+      "pagerank_normalized": 0.002963487144341766
+    },
+    {
+      "id": "S-MAR-079",
+      "degree": 100,
+      "name": "Marrakech station 079",
+      "city": "Marrakech",
+      "district": "Quartier 8",
+      "zone_type": "gare",
+      "capacity": 40,
+      "lat": 31.6535,
+      "lon": -7.9691,
+      "vertex_id": 279,
+      "pagerank": 1.1834270550635513,
+      "pagerank_normalized": 0.002958567637658879
+    },
+    {
+      "id": "S-MAR-034",
+      "degree": 106,
+      "name": "Marrakech station 034",
+      "city": "Marrakech",
+      "district": "Quartier 4",
+      "zone_type": "affaires",
+      "capacity": 40,
+      "lat": 31.6235,
+      "lon": -7.9931,
+      "vertex_id": 234,
+      "pagerank": 1.1802381454999138,
+      "pagerank_normalized": 0.0029505953637497854
+    },
+    {
+      "id": "S-RAB-011",
+      "degree": 111,
+      "name": "Rabat station 011",
+      "city": "Rabat",
+      "district": "Quartier 2",
+      "zone_type": "residentiel",
+      "capacity": 25,
+      "lat": 33.9969,
+      "lon": -6.8656,
+      "vertex_id": 111,
+      "pagerank": 1.176808984386833,
+      "pagerank_normalized": 0.0029420224609670834
+    },
+    {
+      "id": "S-RAB-055",
+      "degree": 102,
+      "name": "Rabat station 055",
+      "city": "Rabat",
+      "district": "Quartier 6",
+      "zone_type": "gare",
+      "capacity": 20,
+      "lat": 34.0209,
+      "lon": -6.8416,
+      "vertex_id": 155,
+      "pagerank": 1.1632111373388867,
+      "pagerank_normalized": 0.0029080278433472177
+    },
+    {
+      "id": "S-MAR-081",
+      "degree": 104,
+      "name": "Marrakech station 081",
+      "city": "Marrakech",
+      "district": "Quartier 9",
+      "zone_type": "plage",
+      "capacity": 25,
+      "lat": 31.6055,
+      "lon": -7.9631,
+      "vertex_id": 281,
+      "pagerank": 1.1611287963892305,
+      "pagerank_normalized": 0.002902821990973077
+    },
+    {
+      "id": "S-RAB-041",
+      "degree": 100,
+      "name": "Rabat station 041",
+      "city": "Rabat",
+      "district": "Quartier 5",
+      "zone_type": "residentiel",
+      "capacity": 25,
+      "lat": 33.9969,
+      "lon": -6.8476,
+      "vertex_id": 141,
+      "pagerank": 1.1573080981485158,
+      "pagerank_normalized": 0.0028932702453712904
+    }
+  ],
+  "graphframes_pagerank_seconds": 4.556543905000126,
+  "total_seconds": 37.00727320999977,
+  "iterations": 10,
+  "reset_probability": 0.15,
+  "pagerank_interpretation": "unweighted structural PageRank; weights used for volume and imbalance, not transition probabilities"
+}

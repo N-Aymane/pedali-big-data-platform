@@ -1,0 +1,19 @@
+Inventaire reel des exports Parquet (metadonnees Arrow).
+Chemins relatifs a lake/gold/graph_analysis/
+type                           fichiers    lignes
+balance                               4      1200
+  balance/city=Casablanca/result_type=balance/part-00000-534ab07f-2d28-4238-89d7-91324a3d7a22.c000.snappy.parquet
+comparison                            4       400
+  comparison/city=Casablanca/result_type=comparison/part-00000-90c89081-3e2e-47f8-9a34-6d07b9e95bb4.c000.snappy.parquet
+corridors                             4        32
+  corridors/city=Casablanca/result_type=corridors/part-00000-6929af03-2924-41ef-ae32-682b8964fe59.c000.snappy.parquet
+degrees_pagerank                      4       400
+  degrees_pagerank/city=Casablanca/result_type=degrees_pagerank/part-00000-a49822f3-1381-4f58-b240-b12172f1fa7f.c000.snappy.parquet
+graphx                                4       400
+  graphx/city=Casablanca/result_type=graphx_metrics/part-00000-9ce9a7f7-f3f3-4a83-8fbc-c748d9911711.c000.snappy.parquet
+reciprocal                            4         4
+  reciprocal/city=Casablanca/result_type=reciprocal/part-00000-72f84502-fb45-4aa6-9213-e18471642b69.c000.snappy.parquet
+self_loops                            4       261
+  self_loops/city=Casablanca/result_type=self_loops/part-00000-06ccefce-6643-4448-b7cd-f443aa42961b.c000.snappy.parquet
+triangles                             1         1
+  triangles/city=Marrakech/result_type=triangles/part-00000-2ebde779-3223-4a19-bdc0-d31501cc3582.c000.snappy.parquet

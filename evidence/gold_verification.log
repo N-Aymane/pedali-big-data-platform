@@ -1,0 +1,82 @@
+:: loading settings :: url = jar:file:/usr/local/spark-3.5.0-bin-hadoop3/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/jovyan/.ivy2/cache
+The jars for the packages stored in: /home/jovyan/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-d3853ddc-6129-4efd-bdd3-3210d297fb19;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.0.0 in central
+	found io.delta#delta-storage;3.0.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 153ms :: artifacts dl 7ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.0.0 from central in [default]
+	io.delta#delta-storage;3.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-d3853ddc-6129-4efd-bdd3-3210d297fb19
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/6ms)
+26/11/29 10:03:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/29 10:03:23 INFO SparkContext: Running Spark version 3.5.0
+26/11/29 10:03:23 INFO SparkContext: OS info Linux, 6.6.114.1-microsoft-standard-WSL2, amd64
+26/11/29 10:03:23 INFO SparkContext: Java version 17.0.8.1
+26/11/29 10:03:24 INFO ResourceUtils: ==============================================================
+26/11/29 10:03:24 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/29 10:03:24 INFO ResourceUtils: ==============================================================
+26/11/29 10:03:24 INFO SparkContext: Submitted application: Pedali-Verification-Gold
+26/11/29 10:03:24 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/29 10:03:24 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/11/29 10:03:24 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/29 10:03:24 INFO SecurityManager: Changing view acls to: jovyan
+26/11/29 10:03:24 INFO SecurityManager: Changing modify acls to: jovyan
+26/11/29 10:03:24 INFO SecurityManager: Changing view acls groups to: 
+26/11/29 10:03:24 INFO SecurityManager: Changing modify acls groups to: 
+26/11/29 10:03:24 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/11/29 10:03:24 INFO Utils: Successfully started service 'sparkDriver' on port 45269.
+26/11/29 10:03:24 INFO SparkEnv: Registering MapOutputTracker
+26/11/29 10:03:24 INFO SparkEnv: Registering BlockManagerMaster
+26/11/29 10:03:24 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/29 10:03:24 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/29 10:03:24 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/29 10:03:24 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f31409d0-c5b7-47ab-9b7b-fb04487024a6
+26/11/29 10:03:24 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/29 10:03:24 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/29 10:03:24 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/29 10:03:24 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/11/29 10:03:24 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+26/11/29 10:03:24 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/io.delta_delta-spark_2.12-3.0.0.jar at spark://91816c4a019b:45269/jars/io.delta_delta-spark_2.12-3.0.0.jar with timestamp 1795946603983
+26/11/29 10:03:24 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/io.delta_delta-storage-3.0.0.jar at spark://91816c4a019b:45269/jars/io.delta_delta-storage-3.0.0.jar with timestamp 1795946603983
+26/11/29 10:03:24 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://91816c4a019b:45269/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1795946603983
+26/11/29 10:03:24 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/io.delta_delta-spark_2.12-3.0.0.jar at spark://91816c4a019b:45269/files/io.delta_delta-spark_2.12-3.0.0.jar with timestamp 1795946603983
+26/11/29 10:03:24 INFO Utils: Copying /home/jovyan/.ivy2/jars/io.delta_delta-spark_2.12-3.0.0.jar to /tmp/spark-0add1104-fba1-4ebe-a73e-d1d48ad3ca88/userFiles-36fabc14-9dd3-4756-ab31-dce1b7e8f50a/io.delta_delta-spark_2.12-3.0.0.jar
+26/11/29 10:03:24 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/io.delta_delta-storage-3.0.0.jar at spark://91816c4a019b:45269/files/io.delta_delta-storage-3.0.0.jar with timestamp 1795946603983
+26/11/29 10:03:24 INFO Utils: Copying /home/jovyan/.ivy2/jars/io.delta_delta-storage-3.0.0.jar to /tmp/spark-0add1104-fba1-4ebe-a73e-d1d48ad3ca88/userFiles-36fabc14-9dd3-4756-ab31-dce1b7e8f50a/io.delta_delta-storage-3.0.0.jar
+26/11/29 10:03:24 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://91816c4a019b:45269/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1795946603983
+26/11/29 10:03:24 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-0add1104-fba1-4ebe-a73e-d1d48ad3ca88/userFiles-36fabc14-9dd3-4756-ab31-dce1b7e8f50a/org.antlr_antlr4-runtime-4.9.3.jar
+26/11/29 10:03:24 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/29 10:03:24 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.5:7077 after 18 ms (0 ms spent in bootstraps)
+26/11/29 10:03:24 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261129100324-0016
+26/11/29 10:03:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129100324-0016/0 on worker-20261129094612-172.18.0.9-35591 (172.18.0.9:35591) with 1 core(s)
+26/11/29 10:03:25 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129100324-0016/0 on hostPort 172.18.0.9:35591 with 1 core(s), 1024.0 MiB RAM
+26/11/29 10:03:25 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129100324-0016/1 on worker-20261129094612-172.18.0.4-43603 (172.18.0.4:43603) with 1 core(s)
+26/11/29 10:03:25 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129100324-0016/1 on hostPort 172.18.0.4:43603 with 1 core(s), 1024.0 MiB RAM
+26/11/29 10:03:25 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44095.
+26/11/29 10:03:25 INFO NettyBlockTransferService: Server created on 91816c4a019b:44095
+26/11/29 10:03:25 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/29 10:03:25 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 91816c4a019b, 44095, None)
+26/11/29 10:03:25 INFO BlockManagerMasterEndpoint: Registering block manager 91816c4a019b:44095 with 434.4 MiB RAM, BlockManagerId(driver, 91816c4a019b, 44095, None)
+26/11/29 10:03:25 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 91816c4a019b, 44095, None)
+26/11/29 10:03:25 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 91816c4a019b, 44095, None)
+26/11/29 10:03:25 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129100324-0016/0 is now RUNNING
+26/11/29 10:03:25 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129100324-0016/1 is now RUNNING
+26/11/29 10:03:25 INFO SingleEventLogFileWriter: Logging events to file:/opt/pedali/evidence/eventlogs/app-20261129100324-0016.inprogress
+26/11/29 10:03:25 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/29 10:03:42 ERROR NonFateSharingFuture: Failed to get result from future
+scala.runtime.NonLocalReturnControl
+26/11/29 10:03:42 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+Verified Delta versions: 49 KPI rows: 130

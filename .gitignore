@@ -1,0 +1,13 @@
+# Régénéré par les traitements
+lake/
+data/trips_history.jsonl
+evidence/eventlogs/
+spark-warehouse/
+metastore_db/
+derby.log
+# Fichiers locaux
+tmp/
+other/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,0 +1,17 @@
+DESCRIBE HISTORY delta.`lake/gold/kpi_city_10min`
+Projection des colonnes version, timestamp, operation, mode, epoch, rows.
+
++-------+-----------------------+----------------+------+-----+----+
+|version|timestamp              |operation       |mode  |epoch|rows|
++-------+-----------------------+----------------+------+-----+----+
+|48     |2026-11-29 09:58:35.719|STREAMING UPDATE|Append|48   |0   |
+|47     |2026-11-29 09:58:30.598|STREAMING UPDATE|Append|47   |0   |
+|46     |2026-11-29 09:58:25.188|STREAMING UPDATE|Append|46   |0   |
+|45     |2026-11-29 09:58:20.014|STREAMING UPDATE|Append|45   |8   |
+|44     |2026-11-29 09:58:14.752|STREAMING UPDATE|Append|44   |0   |
+|43     |2026-11-29 09:58:09.718|STREAMING UPDATE|Append|43   |4   |
+|42     |2026-11-29 09:58:04.771|STREAMING UPDATE|Append|42   |0   |
+|41     |2026-11-29 09:57:59.697|STREAMING UPDATE|Append|41   |8   |
+|40     |2026-11-29 09:57:51.766|STREAMING UPDATE|Append|40   |0   |
+|39     |2026-11-29 09:57:47.052|STREAMING UPDATE|Append|39   |4   |
++-------+-----------------------+----------------+------+-----+----+

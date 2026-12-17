@@ -1,0 +1,408 @@
+:: loading settings :: url = jar:file:/usr/local/spark-3.5.0-bin-hadoop3/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/jovyan/.ivy2/cache
+The jars for the packages stored in: /home/jovyan/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-76f15227-7c5e-476f-84d7-074976f84664;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found io.delta#delta-spark_2.12;3.0.0 in central
+	found io.delta#delta-storage;3.0.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 468ms :: artifacts dl 17ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.0.0 from central in [default]
+	io.delta#delta-storage;3.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-76f15227-7c5e-476f-84d7-074976f84664
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/11ms)
+26/11/29 09:43:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/29 09:43:03 INFO SparkContext: Running Spark version 3.5.0
+26/11/29 09:43:03 INFO SparkContext: OS info Linux, 6.6.114.1-microsoft-standard-WSL2, amd64
+26/11/29 09:43:03 INFO SparkContext: Java version 17.0.8.1
+26/11/29 09:43:03 INFO ResourceUtils: ==============================================================
+26/11/29 09:43:03 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/29 09:43:03 INFO ResourceUtils: ==============================================================
+26/11/29 09:43:03 INFO SparkContext: Submitted application: Pedali-Streaming-source
+26/11/29 09:43:03 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/29 09:43:03 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/11/29 09:43:03 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/29 09:43:03 INFO SecurityManager: Changing view acls to: jovyan
+26/11/29 09:43:03 INFO SecurityManager: Changing modify acls to: jovyan
+26/11/29 09:43:03 INFO SecurityManager: Changing view acls groups to: 
+26/11/29 09:43:03 INFO SecurityManager: Changing modify acls groups to: 
+26/11/29 09:43:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/11/29 09:43:03 INFO Utils: Successfully started service 'sparkDriver' on port 35501.
+26/11/29 09:43:03 INFO SparkEnv: Registering MapOutputTracker
+26/11/29 09:43:03 INFO SparkEnv: Registering BlockManagerMaster
+26/11/29 09:43:03 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/29 09:43:03 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/29 09:43:03 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/29 09:43:03 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-14071739-4085-44ee-9099-90bd858094fd
+26/11/29 09:43:03 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/29 09:43:03 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/29 09:43:03 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/29 09:43:03 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://91816c4a019b:35501/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/io.delta_delta-spark_2.12-3.0.0.jar at spark://91816c4a019b:35501/jars/io.delta_delta-spark_2.12-3.0.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://91816c4a019b:35501/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://91816c4a019b:35501/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://91816c4a019b:35501/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://91816c4a019b:35501/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://91816c4a019b:35501/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://91816c4a019b:35501/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://91816c4a019b:35501/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://91816c4a019b:35501/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://91816c4a019b:35501/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://91816c4a019b:35501/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/io.delta_delta-storage-3.0.0.jar at spark://91816c4a019b:35501/jars/io.delta_delta-storage-3.0.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added JAR file:///home/jovyan/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://91816c4a019b:35501/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://91816c4a019b:35501/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/io.delta_delta-spark_2.12-3.0.0.jar at spark://91816c4a019b:35501/files/io.delta_delta-spark_2.12-3.0.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/io.delta_delta-spark_2.12-3.0.0.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/io.delta_delta-spark_2.12-3.0.0.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://91816c4a019b:35501/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://91816c4a019b:35501/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.apache.kafka_kafka-clients-3.4.1.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://91816c4a019b:35501/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/com.google.code.findbugs_jsr305-3.0.0.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://91816c4a019b:35501/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.apache.commons_commons-pool2-2.11.1.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://91816c4a019b:35501/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://91816c4a019b:35501/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.lz4_lz4-java-1.8.0.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://91816c4a019b:35501/files/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://91816c4a019b:35501/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.slf4j_slf4j-api-2.0.7.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://91816c4a019b:35501/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://91816c4a019b:35501/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/commons-logging_commons-logging-1.1.3.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/io.delta_delta-storage-3.0.0.jar at spark://91816c4a019b:35501/files/io.delta_delta-storage-3.0.0.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/io.delta_delta-storage-3.0.0.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/io.delta_delta-storage-3.0.0.jar
+26/11/29 09:43:03 INFO SparkContext: Added file file:///home/jovyan/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://91816c4a019b:35501/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1795945383217
+26/11/29 09:43:03 INFO Utils: Copying /home/jovyan/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-b535c98a-1eab-41f2-8889-3457af9849a1/userFiles-52fb8100-3515-4b80-a173-f614428f7383/org.antlr_antlr4-runtime-4.9.3.jar
+26/11/29 09:43:03 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/29 09:43:03 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.5:7077 after 20 ms (0 ms spent in bootstraps)
+26/11/29 09:43:03 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261129094303-0007
+26/11/29 09:43:03 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129094303-0007/0 on worker-20261129094042-172.18.0.4-43507 (172.18.0.4:43507) with 1 core(s)
+26/11/29 09:43:03 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129094303-0007/0 on hostPort 172.18.0.4:43507 with 1 core(s), 1024.0 MiB RAM
+26/11/29 09:43:03 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129094303-0007/1 on worker-20261129094043-172.18.0.9-33607 (172.18.0.9:33607) with 1 core(s)
+26/11/29 09:43:03 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129094303-0007/1 on hostPort 172.18.0.9:33607 with 1 core(s), 1024.0 MiB RAM
+26/11/29 09:43:03 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39491.
+26/11/29 09:43:03 INFO NettyBlockTransferService: Server created on 91816c4a019b:39491
+26/11/29 09:43:03 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/29 09:43:03 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 91816c4a019b, 39491, None)
+26/11/29 09:43:03 INFO BlockManagerMasterEndpoint: Registering block manager 91816c4a019b:39491 with 434.4 MiB RAM, BlockManagerId(driver, 91816c4a019b, 39491, None)
+26/11/29 09:43:03 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 91816c4a019b, 39491, None)
+26/11/29 09:43:03 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 91816c4a019b, 39491, None)
+26/11/29 09:43:03 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129094303-0007/1 is now RUNNING
+26/11/29 09:43:03 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129094303-0007/0 is now RUNNING
+26/11/29 09:43:04 INFO SingleEventLogFileWriter: Logging events to file:/opt/pedali/evidence/eventlogs/app-20261129094303-0007.inprogress
+26/11/29 09:43:04 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/29 09:43:05 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/29 09:43:06 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+PROGRESS {"query": "bronze", "batch": 0, "input": 148, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": null, "endOffset": {"trips": {"2": 47, "1": 48, "0": 53}}, "latestOffset": null, "numInputRows": 148, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 36.01849598442443}]}
+PROGRESS {"query": "bronze", "batch": 1, "input": 149, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 47, "1": 48, "0": 53}}, "endOffset": {"trips": {"2": 94, "1": 96, "0": 107}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 149, "inputRowsPerSecond": 36.191401505950935, "processedRowsPerSecond": 138.86300093196647, "metrics": {"avgOffsetsBehindLatest": "241.0", "maxOffsetsBehindLatest": "260", "minOffsetsBehindLatest": "227"}}]}
+PROGRESS {"query": "bronze", "batch": 2, "input": 148, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 94, "1": 96, "0": 107}}, "endOffset": {"trips": {"2": 141, "1": 144, "0": 160}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 137.80260707635009, "processedRowsPerSecond": 154.81171548117155, "metrics": {"avgOffsetsBehindLatest": "191.66666666666666", "maxOffsetsBehindLatest": "207", "minOffsetsBehindLatest": "180"}}]}
+PROGRESS {"query": "bronze", "batch": 3, "input": 149, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 141, "1": 144, "0": 160}}, "endOffset": {"trips": {"2": 187, "1": 193, "0": 214}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 149, "inputRowsPerSecond": 155.85774058577405, "processedRowsPerSecond": 154.40414507772022, "metrics": {"avgOffsetsBehindLatest": "142.0", "maxOffsetsBehindLatest": "153", "minOffsetsBehindLatest": "134"}}]}
+PROGRESS {"query": "bronze", "batch": 4, "input": 148, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 187, "1": 193, "0": 214}}, "endOffset": {"trips": {"2": 234, "1": 241, "0": 267}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 153.20910973084887, "processedRowsPerSecond": 141.7624521072797, "metrics": {"avgOffsetsBehindLatest": "92.66666666666667", "maxOffsetsBehindLatest": "100", "minOffsetsBehindLatest": "87"}}]}
+PROGRESS {"query": "bronze", "batch": 5, "input": 148, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 234, "1": 241, "0": 267}}, "endOffset": {"trips": {"2": 280, "1": 290, "0": 320}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 141.7624521072797, "processedRowsPerSecond": 155.46218487394958, "metrics": {"avgOffsetsBehindLatest": "43.333333333333336", "maxOffsetsBehindLatest": "47", "minOffsetsBehindLatest": "41"}}]}
+PROGRESS {"query": "bronze", "batch": 6, "input": 130, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 280, "1": 290, "0": 320}}, "endOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 130, "inputRowsPerSecond": 136.41133263378805, "processedRowsPerSecond": 130.3911735205617, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+26/11/29 09:43:16 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/29 09:43:17 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----------+----------+--------------+-------------------+
+|trip_id   |city      |status        |event_time         |
++----------+----------+--------------+-------------------+
+|T-00000000|Casablanca|ENDED         |2026-11-15 00:00:00|
+|T-00000000|Casablanca|ENDED         |2026-11-15 00:00:00|
+|T-00000001|Marrakech |ENDED         |2026-11-15 00:00:06|
+|T-00000003|Marrakech |ENDED         |2026-11-15 00:00:18|
+|T-00000007|Tanger    |FAULT_REPORTED|2026-11-15 00:00:42|
+|T-00000010|Marrakech |ENDED         |2026-11-15 00:01:00|
+|T-00000011|Tanger    |FAULT_REPORTED|2026-11-15 00:01:06|
+|T-00000014|Marrakech |ENDED         |2026-11-15 00:01:24|
++----------+----------+--------------+-------------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+----------+---------+-------------------+
+|trip_id   |city      |status   |event_time         |
++----------+----------+---------+-------------------+
+|T-00000136|Casablanca|UNLOCKED |2026-11-15 00:13:36|
+|T-00000138|Marrakech |UNLOCKED |2026-11-15 00:13:48|
+|T-00000140|Casablanca|ENDED    |2026-11-15 00:14:00|
+|T-00000141|Rabat     |UNLOCKED |2026-11-15 00:14:06|
+|T-00000145|Rabat     |ENDED    |2026-11-15 00:14:30|
+|T-00000148|Casablanca|CANCELLED|2026-11-15 00:14:48|
+|T-00000149|Rabat     |ENDED    |2026-11-15 00:14:54|
+|T-00000151|Marrakech |ENDED    |2026-11-15 00:15:06|
++----------+----------+---------+-------------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+----------+---------+-------------------+
+|trip_id   |city      |status   |event_time         |
++----------+----------+---------+-------------------+
+|T-00000282|Marrakech |ENDED    |2026-11-15 00:28:12|
+|T-00000283|Tanger    |CANCELLED|2026-11-15 00:28:18|
+|T-00000286|Marrakech |ENDED    |2026-11-15 00:28:36|
+|T-00000292|Casablanca|ENDED    |2026-11-15 00:29:12|
+|T-00000294|Marrakech |ENDED    |2026-11-15 00:29:24|
+|T-00000295|Tanger    |UNLOCKED |2026-11-15 00:29:30|
+|T-00000297|Rabat     |ENDED    |2026-11-15 00:29:42|
+|T-00000298|Marrakech |ENDED    |2026-11-15 00:29:48|
++----------+----------+---------+-------------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++----------+----------+--------------+-------------------+
+|trip_id   |city      |status        |event_time         |
++----------+----------+--------------+-------------------+
+|T-00000421|Rabat     |ENDED         |2026-11-15 00:42:06|
+|T-00000423|Tanger    |ENDED         |2026-11-15 00:42:18|
+|T-00000427|Marrakech |ENDED         |2026-11-15 00:42:42|
+|T-00000432|Casablanca|ENDED         |2026-11-15 00:43:12|
+|T-00000433|Rabat     |ENDED         |2026-11-15 00:43:18|
+|T-00000442|Marrakech |RESERVED      |2026-11-15 00:44:12|
+|T-00000444|Casablanca|ENDED         |2026-11-15 00:44:24|
+|T-00000445|Rabat     |FAULT_REPORTED|2026-11-15 00:44:30|
++----------+----------+--------------+-------------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++----------+----------+---------+-------------------+
+|trip_id   |city      |status   |event_time         |
++----------+----------+---------+-------------------+
+|T-00000562|Marrakech |CANCELLED|2026-11-15 00:56:12|
+|T-00000563|Tanger    |ENDED    |2026-11-15 00:56:18|
+|T-00000569|Rabat     |ENDED    |2026-11-15 00:56:54|
+|T-00000570|Marrakech |ENDED    |2026-11-15 00:57:00|
+|T-00000572|Casablanca|UNLOCKED |2026-11-15 00:57:12|
+|T-00000573|Rabat     |ENDED    |2026-11-15 00:57:18|
+|T-00000577|Marrakech |ENDED    |2026-11-15 00:57:42|
+|T-00000586|Marrakech |ENDED    |2026-11-15 00:58:36|
++----------+----------+---------+-------------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++----------+----------+--------+-------------------+
+|trip_id   |city      |status  |event_time         |
++----------+----------+--------+-------------------+
+|T-00000735|Tanger    |UNLOCKED|2026-11-15 01:13:30|
+|T-00000736|Casablanca|ENDED   |2026-11-15 01:13:36|
+|T-00000737|Rabat     |ENDED   |2026-11-15 01:13:42|
+|T-00000739|Tanger    |UNLOCKED|2026-11-15 00:58:54|
+|T-00000740|Casablanca|ENDED   |2026-11-15 01:14:00|
+|T-00000741|Rabat     |ENDED   |2026-11-15 01:14:06|
+|T-00000742|Marrakech |ENDED   |2026-11-15 01:14:12|
+|T-00000758|Marrakech |ENDED   |2026-11-15 01:15:48|
++----------+----------+--------+-------------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++----------+----------+--------+-------------------+
+|trip_id   |city      |status  |event_time         |
++----------+----------+--------+-------------------+
+|T-00000866|Marrakech |ENDED   |2026-11-15 01:26:36|
+|T-00000868|Casablanca|ENDED   |2026-11-15 01:26:48|
+|T-00000869|Rabat     |ENDED   |2026-11-15 01:26:54|
+|T-00000871|Tanger    |ENDED   |2026-11-15 01:27:06|
+|T-00000874|Marrakech |ENDED   |2026-11-15 01:27:24|
+|T-00000876|Marrakech |ENDED   |2026-11-15 01:27:36|
+|T-00000879|Tanger    |UNLOCKED|2026-11-15 01:12:54|
+|T-00000888|Casablanca|ENDED   |2026-11-15 01:28:48|
++----------+----------+--------+-------------------+
+only showing top 8 rows
+
+PROGRESS {"query": "raw_console", "batch": 0, "input": 148, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": null, "endOffset": {"trips": {"2": 47, "1": 48, "0": 53}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 56.510118365788465, "metrics": {"avgOffsetsBehindLatest": "290.6666666666667", "maxOffsetsBehindLatest": "314", "minOffsetsBehindLatest": "274"}}]}
+PROGRESS {"query": "raw_console", "batch": 1, "input": 149, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 47, "1": 48, "0": 53}}, "endOffset": {"trips": {"2": 94, "1": 96, "0": 107}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 149, "inputRowsPerSecond": 56.891943489881626, "processedRowsPerSecond": 253.83304940374788, "metrics": {"avgOffsetsBehindLatest": "241.0", "maxOffsetsBehindLatest": "260", "minOffsetsBehindLatest": "227"}}]}
+PROGRESS {"query": "raw_console", "batch": 2, "input": 148, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 94, "1": 96, "0": 107}}, "endOffset": {"trips": {"2": 141, "1": 144, "0": 160}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 252.12947189097105, "processedRowsPerSecond": 242.22585924713584, "metrics": {"avgOffsetsBehindLatest": "191.66666666666666", "maxOffsetsBehindLatest": "207", "minOffsetsBehindLatest": "180"}}]}
+PROGRESS {"query": "raw_console", "batch": 3, "input": 149, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 141, "1": 144, "0": 160}}, "endOffset": {"trips": {"2": 187, "1": 193, "0": 214}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 149, "inputRowsPerSecond": 243.4640522875817, "processedRowsPerSecond": 225.4160363086233, "metrics": {"avgOffsetsBehindLatest": "142.0", "maxOffsetsBehindLatest": "153", "minOffsetsBehindLatest": "134"}}]}
+PROGRESS {"query": "raw_console", "batch": 4, "input": 148, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 187, "1": 193, "0": 214}}, "endOffset": {"trips": {"2": 234, "1": 241, "0": 267}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 223.56495468277944, "processedRowsPerSecond": 234.5483359746434, "metrics": {"avgOffsetsBehindLatest": "92.66666666666667", "maxOffsetsBehindLatest": "100", "minOffsetsBehindLatest": "87"}}]}
+PROGRESS {"query": "raw_console", "batch": 5, "input": 148, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 234, "1": 241, "0": 267}}, "endOffset": {"trips": {"2": 280, "1": 290, "0": 320}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 234.1772151898734, "processedRowsPerSecond": 230.52959501557632, "metrics": {"avgOffsetsBehindLatest": "43.333333333333336", "maxOffsetsBehindLatest": "47", "minOffsetsBehindLatest": "41"}}]}
+PROGRESS {"query": "raw_console", "batch": 6, "input": 130, "watermark": null, "state": [], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 280, "1": 290, "0": 320}}, "endOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 130, "inputRowsPerSecond": 202.49221183800623, "processedRowsPerSecond": 212.41830065359477, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+26/11/29 09:43:23 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/29 09:43:24 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Tanger    |CANCELLED     |3    |
+|Casablanca|ENDED         |30   |
+|Marrakech |FAULT_REPORTED|3    |
+|Rabat     |UNLOCKED      |5    |
+|Rabat     |CANCELLED     |5    |
+|Rabat     |ENDED         |18   |
+|Casablanca|FAULT_REPORTED|3    |
+|Marrakech |ENDED         |41   |
++----------+--------------+-----+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Tanger    |CANCELLED     |6    |
+|Tanger    |UNLOCKED      |3    |
+|Casablanca|ENDED         |60   |
+|Marrakech |FAULT_REPORTED|4    |
+|Rabat     |UNLOCKED      |11   |
+|Rabat     |CANCELLED     |8    |
+|Casablanca|FAULT_REPORTED|6    |
+|Casablanca|CANCELLED     |6    |
++----------+--------------+-----+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Tanger    |CANCELLED     |11   |
+|Tanger    |UNLOCKED      |4    |
+|Casablanca|ENDED         |86   |
+|Marrakech |FAULT_REPORTED|5    |
+|Rabat     |UNLOCKED      |12   |
+|Rabat     |CANCELLED     |8    |
+|Casablanca|FAULT_REPORTED|8    |
+|Casablanca|CANCELLED     |7    |
++----------+--------------+-----+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Tanger    |CANCELLED     |12   |
+|Tanger    |UNLOCKED      |8    |
+|Casablanca|ENDED         |119  |
+|Marrakech |FAULT_REPORTED|10   |
+|Rabat     |UNLOCKED      |15   |
+|Rabat     |CANCELLED     |9    |
+|Casablanca|FAULT_REPORTED|12   |
+|Casablanca|CANCELLED     |8    |
++----------+--------------+-----+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Tanger    |CANCELLED     |14   |
+|Tanger    |UNLOCKED      |11   |
+|Casablanca|ENDED         |148  |
+|Marrakech |FAULT_REPORTED|12   |
+|Rabat     |UNLOCKED      |19   |
+|Rabat     |CANCELLED     |10   |
+|Casablanca|FAULT_REPORTED|14   |
+|Casablanca|CANCELLED     |9    |
++----------+--------------+-----+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Tanger    |CANCELLED     |17   |
+|Tanger    |UNLOCKED      |14   |
+|Casablanca|ENDED         |179  |
+|Marrakech |FAULT_REPORTED|16   |
+|Rabat     |UNLOCKED      |20   |
+|Rabat     |CANCELLED     |12   |
+|Casablanca|FAULT_REPORTED|15   |
+|Casablanca|CANCELLED     |12   |
++----------+--------------+-----+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Tanger    |CANCELLED     |18   |
+|Tanger    |UNLOCKED      |18   |
+|Casablanca|ENDED         |202  |
+|Marrakech |FAULT_REPORTED|17   |
+|Rabat     |UNLOCKED      |23   |
+|Rabat     |CANCELLED     |15   |
+|Casablanca|FAULT_REPORTED|17   |
+|Casablanca|CANCELLED     |12   |
++----------+--------------+-----+
+only showing top 8 rows
+
+PROGRESS {"query": "status_complete", "batch": 0, "input": 148, "watermark": null, "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 17, "numRowsUpdated": 17, "allUpdatesTimeMs": 237, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 768, "memoryUsedBytes": 4744, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 0, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 4168}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": null, "endOffset": {"trips": {"2": 47, "1": 48, "0": 53}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 35.87009209888512, "metrics": {"avgOffsetsBehindLatest": "290.6666666666667", "maxOffsetsBehindLatest": "314", "minOffsetsBehindLatest": "274"}}]}
+PROGRESS {"query": "status_complete", "batch": 1, "input": 149, "watermark": null, "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 20, "numRowsUpdated": 20, "allUpdatesTimeMs": 387, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 1201, "memoryUsedBytes": 8096, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 8, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 4792}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 47, "1": 48, "0": 53}}, "endOffset": {"trips": {"2": 94, "1": 96, "0": 107}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 149, "inputRowsPerSecond": 36.09496124031008, "processedRowsPerSecond": 60.25070764253943, "metrics": {"avgOffsetsBehindLatest": "241.0", "maxOffsetsBehindLatest": "260", "minOffsetsBehindLatest": "227"}}]}
+PROGRESS {"query": "status_complete", "batch": 2, "input": 148, "watermark": null, "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 20, "numRowsUpdated": 18, "allUpdatesTimeMs": 250, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 1040, "memoryUsedBytes": 8272, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 16, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 4792}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 94, "1": 96, "0": 107}}, "endOffset": {"trips": {"2": 141, "1": 144, "0": 160}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 59.7979797979798, "processedRowsPerSecond": 74.97467071935156, "metrics": {"avgOffsetsBehindLatest": "191.66666666666666", "maxOffsetsBehindLatest": "207", "minOffsetsBehindLatest": "180"}}]}
+PROGRESS {"query": "status_complete", "batch": 3, "input": 149, "watermark": null, "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 20, "numRowsUpdated": 19, "allUpdatesTimeMs": 270, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 963, "memoryUsedBytes": 8344, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 24, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 4792}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 141, "1": 144, "0": 160}}, "endOffset": {"trips": {"2": 187, "1": 193, "0": 214}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 149, "inputRowsPerSecond": 75.44303797468353, "processedRowsPerSecond": 79.5515216230646, "metrics": {"avgOffsetsBehindLatest": "142.0", "maxOffsetsBehindLatest": "153", "minOffsetsBehindLatest": "134"}}]}
+PROGRESS {"query": "status_complete", "batch": 4, "input": 148, "watermark": null, "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 20, "numRowsUpdated": 19, "allUpdatesTimeMs": 321, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 1069, "memoryUsedBytes": 8344, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 32, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 4792}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 187, "1": 193, "0": 214}}, "endOffset": {"trips": {"2": 234, "1": 241, "0": 267}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 78.97545357524012, "processedRowsPerSecond": 73.88916625062406, "metrics": {"avgOffsetsBehindLatest": "92.66666666666667", "maxOffsetsBehindLatest": "100", "minOffsetsBehindLatest": "87"}}]}
+PROGRESS {"query": "status_complete", "batch": 5, "input": 148, "watermark": null, "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 20, "numRowsUpdated": 20, "allUpdatesTimeMs": 294, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 893, "memoryUsedBytes": 8416, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 40, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 4792}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 234, "1": 241, "0": 267}}, "endOffset": {"trips": {"2": 280, "1": 290, "0": 320}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 73.81546134663343, "processedRowsPerSecond": 61.79540709812108, "metrics": {"avgOffsetsBehindLatest": "43.333333333333336", "maxOffsetsBehindLatest": "47", "minOffsetsBehindLatest": "41"}}]}
+PROGRESS {"query": "status_complete", "batch": 6, "input": 130, "watermark": null, "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 20, "numRowsUpdated": 17, "allUpdatesTimeMs": 178, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 663, "memoryUsedBytes": 8200, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 48, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 4792}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 280, "1": 290, "0": 320}}, "endOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 130, "inputRowsPerSecond": 54.257095158597664, "processedRowsPerSecond": 89.04109589041096, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+26/11/29 09:43:41 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/29 09:43:41 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+PROGRESS {"query": "silver", "batch": 0, "input": 148, "watermark": "1970-01-01T00:00:00.000Z", "state": [{"operatorName": "dedupe", "numRowsTotal": 145, "numRowsUpdated": 145, "allUpdatesTimeMs": 351, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 752, "memoryUsedBytes": 32312, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 0, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 3, "stateOnCurrentVersionSizeBytes": 31736}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": null, "endOffset": {"trips": {"2": 47, "1": 48, "0": 53}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 29.826682789197907, "metrics": {"avgOffsetsBehindLatest": "290.6666666666667", "maxOffsetsBehindLatest": "314", "minOffsetsBehindLatest": "274"}}]}
+PROGRESS {"query": "silver", "batch": 1, "input": 149, "watermark": "2026-11-15T00:06:24.000Z", "state": [{"operatorName": "dedupe", "numRowsTotal": 291, "numRowsUpdated": 146, "allUpdatesTimeMs": 175, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 473, "memoryUsedBytes": 70264, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 4, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 3, "stateOnCurrentVersionSizeBytes": 63320}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 47, "1": 48, "0": 53}}, "endOffset": {"trips": {"2": 94, "1": 96, "0": 107}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 149, "inputRowsPerSecond": 30.02216401370139, "processedRowsPerSecond": 90.5775075987842, "metrics": {"avgOffsetsBehindLatest": "241.0", "maxOffsetsBehindLatest": "260", "minOffsetsBehindLatest": "227"}}]}
+PROGRESS {"query": "silver", "batch": 2, "input": 148, "watermark": "2026-11-15T00:22:30.000Z", "state": [{"operatorName": "dedupe", "numRowsTotal": 436, "numRowsUpdated": 145, "allUpdatesTimeMs": 156, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 419, "memoryUsedBytes": 108352, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 8, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 3, "stateOnCurrentVersionSizeBytes": 95712}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 94, "1": 96, "0": 107}}, "endOffset": {"trips": {"2": 141, "1": 144, "0": 160}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 89.91494532199272, "processedRowsPerSecond": 90.85328422344998, "metrics": {"avgOffsetsBehindLatest": "191.66666666666666", "maxOffsetsBehindLatest": "207", "minOffsetsBehindLatest": "180"}}]}
+PROGRESS {"query": "silver", "batch": 3, "input": 149, "watermark": "2026-11-15T00:38:06.000Z", "state": [{"operatorName": "dedupe", "numRowsTotal": 582, "numRowsUpdated": 146, "allUpdatesTimeMs": 126, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 429, "memoryUsedBytes": 145984, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 12, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 3, "stateOnCurrentVersionSizeBytes": 127928}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 141, "1": 144, "0": 160}}, "endOffset": {"trips": {"2": 187, "1": 193, "0": 214}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 149, "inputRowsPerSecond": 91.41104294478528, "processedRowsPerSecond": 99.20106524633822, "metrics": {"avgOffsetsBehindLatest": "142.0", "maxOffsetsBehindLatest": "153", "minOffsetsBehindLatest": "134"}}]}
+PROGRESS {"query": "silver", "batch": 4, "input": 148, "watermark": "2026-11-15T00:51:42.000Z", "state": [{"operatorName": "dedupe", "numRowsTotal": 727, "numRowsUpdated": 145, "allUpdatesTimeMs": 136, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 448, "memoryUsedBytes": 178848, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 16, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 3, "stateOnCurrentVersionSizeBytes": 152160}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 187, "1": 193, "0": 214}}, "endOffset": {"trips": {"2": 234, "1": 241, "0": 267}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 98.46972721224219, "processedRowsPerSecond": 91.13300492610837, "metrics": {"avgOffsetsBehindLatest": "92.66666666666667", "maxOffsetsBehindLatest": "100", "minOffsetsBehindLatest": "87"}}]}
+PROGRESS {"query": "silver", "batch": 5, "input": 148, "watermark": "2026-11-15T01:05:42.000Z", "state": [{"operatorName": "dedupe", "numRowsTotal": 872, "numRowsUpdated": 145, "allUpdatesTimeMs": 134, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 428, "memoryUsedBytes": 279720, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 20, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 3, "stateOnCurrentVersionSizeBytes": 191864}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 234, "1": 241, "0": 267}}, "endOffset": {"trips": {"2": 280, "1": 290, "0": 320}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 148, "inputRowsPerSecond": 91.07692307692308, "processedRowsPerSecond": 94.14758269720102, "metrics": {"avgOffsetsBehindLatest": "43.333333333333336", "maxOffsetsBehindLatest": "47", "minOffsetsBehindLatest": "41"}}]}
+PROGRESS {"query": "silver", "batch": 6, "input": 130, "watermark": "2026-11-15T01:18:36.000Z", "state": [{"operatorName": "dedupe", "numRowsTotal": 1000, "numRowsUpdated": 128, "allUpdatesTimeMs": 151, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 506, "memoryUsedBytes": 279288, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 24, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 2, "stateOnCurrentVersionSizeBytes": 220200}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 280, "1": 290, "0": 320}}, "endOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 130, "inputRowsPerSecond": 82.64462809917356, "processedRowsPerSecond": 74.20091324200914, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+PROGRESS {"query": "silver", "batch": 7, "input": 0, "watermark": "2026-11-15T01:29:48.000Z", "state": [{"operatorName": "dedupe", "numRowsTotal": 1000, "numRowsUpdated": 0, "allUpdatesTimeMs": 55, "numRowsRemoved": 0, "allRemovalsTimeMs": 0, "commitTimeMs": 749, "memoryUsedBytes": 268968, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 4, "numStateStoreInstances": 4, "customMetrics": {"loadedMapCacheHitCount": 28, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 0, "stateOnCurrentVersionSizeBytes": 220200}}], "sources": [{"description": "KafkaV2[Subscribe[trips]]", "startOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "endOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "latestOffset": {"trips": {"2": 321, "1": 332, "0": 367}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}

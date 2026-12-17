@@ -1,0 +1,32 @@
+Source : graphframes_execution.log
+
+=== MODELE DU GRAPHE ===
+root
+ |-- id: string (nullable = true)
+ |-- name: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- district: string (nullable = true)
+ |-- zone_type: string (nullable = true)
+ |-- capacity: integer (nullable = true)
+ |-- lat: double (nullable = true)
+ |-- lon: double (nullable = true)
+ |-- vertex_id: long (nullable = true)
+
+root
+ |-- src: string (nullable = true)
+ |-- dst: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- period: string (nullable = false)
+ |-- weight: long (nullable = false)
+ |-- avg_duration_s: double (nullable = true)
+ |-- avg_distance_km: double (nullable = true)
+
++----------+--------+-----+
+|city      |vertices|edges|
++----------+--------+-----+
+|Tanger    |100     |4737 |
+|Marrakech |100     |4973 |
+|Rabat     |100     |4789 |
+|Casablanca|100     |4978 |
++----------+--------+-----+
+

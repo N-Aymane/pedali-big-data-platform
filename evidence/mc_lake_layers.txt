@@ -1,0 +1,22 @@
+$ mc ls --recursive local/lake/
+Extraits exacts par couche ; sortie integrale : evidence/mc_lake_recursive.txt
+
+--- bronze/ ---
+[2026-11-29 10:04:11 UTC]  15MiB STANDARD bronze/history/trips_history.jsonl
+[2026-11-29 10:04:11 UTC]  24KiB STANDARD bronze/trips_raw/part-00000-18bca52f-e170-459f-956c-1412b8360e8e-c000.json
+[2026-11-29 10:04:11 UTC]  22KiB STANDARD bronze/trips_raw/part-00000-265bb168-b0cd-4f4e-9df8-01133301e624-c000.json
+
+--- silver/ ---
+[2026-11-29 10:04:58 UTC] 4.7KiB STANDARD silver/trips_clean/city=Casablanca/date=2026-11-15/part-00000-01f8923a-9acc-4feb-bfcb-657af442736f.c000.snappy.parquet
+[2026-11-29 10:04:58 UTC] 5.0KiB STANDARD silver/trips_clean/city=Casablanca/date=2026-11-15/part-00000-087bc1f2-32a2-4f67-927f-143deacc9af0.c000.snappy.parquet
+[2026-11-29 10:04:58 UTC] 4.7KiB STANDARD silver/trips_clean/city=Casablanca/date=2026-11-15/part-00000-0e4fe9b3-073e-45ef-bf22-b2090c6abe3f.c000.snappy.parquet
+
+--- gold/ ---
+[2026-11-29 10:04:47 UTC] 1.4KiB STANDARD gold/kpi_city_10min/_delta_log/00000000000000000000.json
+[2026-11-29 10:04:48 UTC]   869B STANDARD gold/kpi_city_10min/part-00000-03334e9c-4fce-4470-b95f-9e5360cdf73c-c000.snappy.parquet
+[2026-11-29 10:04:46 UTC] 8.0KiB STANDARD gold/graph_analysis/graphx/city=Casablanca/result_type=graphx_metrics/part-00000-9ce9a7f7-f3f3-4a83-8fbc-c748d9911711.c000.snappy.parquet
+
+--- checkpoints/ ---
+[2026-11-29 10:04:13 UTC]    29B STANDARD checkpoints/bronze/commits/0
+[2026-11-29 10:04:13 UTC]    29B STANDARD checkpoints/bronze/commits/1
+[2026-11-29 10:04:13 UTC]    29B STANDARD checkpoints/bronze/commits/10

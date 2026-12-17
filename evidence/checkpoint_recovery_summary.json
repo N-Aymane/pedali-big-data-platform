@@ -1,0 +1,28 @@
+{
+  "before": {
+    "bronze": 1020,
+    "silver": 1000,
+    "captured_at": 1795945475.07742,
+    "offset_checkpoint": {
+      "trips": {
+        "2": 321,
+        "1": 332,
+        "0": 367
+      }
+    }
+  },
+  "after": {
+    "bronze": 3470,
+    "silver": 3396,
+    "captured_at": 1795945685.6840394,
+    "offset_checkpoint": {
+      "trips": {
+        "2": 1141,
+        "1": 1134,
+        "0": 1195
+      }
+    }
+  },
+  "silver_duplicate_rows_dropped": 68,
+  "silver_rows_dropped_by_watermark": 6
+}

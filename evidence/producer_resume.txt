@@ -1,0 +1,1 @@
+{"mode": "kafka", "unique": 2400, "sent": 2448, "start": 1000, "late_15min": 120}

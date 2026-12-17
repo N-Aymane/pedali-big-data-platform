@@ -1,0 +1,22 @@
+Resultats calcules par GraphFrames / source : graphframes_results.json et rebalancing_routes.json
+Seuils : net/capacite <= -0.5 : reapprovisionner ; >= +0.5 : delester.
+S-CAS-001 (station qui se vide) :
+periode       arrivees   departs    net   net/capacite
+journee            16       520   -504         -20.16
+matin              30       951   -921         -36.84
+soir               21       605   -584         -23.36
+
+70 propositions de transfert sur la periode (besoin theorique, stocks non observes).
+ville         periode   source      cible        vehicules   km
+Casablanca    matin     S-CAS-002   S-CAS-001         25   0.67
+Casablanca    matin     S-CAS-004   S-CAS-001         25   2.00
+Casablanca    matin     S-CAS-060   S-CAS-001         12   3.40
+Casablanca    matin     S-CAS-055   S-CAS-001         13   3.85
+Casablanca    matin     S-CAS-095   S-CAS-001         13   5.66
+Casablanca    matin     S-CAS-004   S-CAS-005         20   0.67
+Casablanca    matin     S-CAS-002   S-CAS-005         20   2.00
+Casablanca    matin     S-CAS-004   S-CAS-045         20   2.32
+Casablanca    matin     S-CAS-002   S-CAS-045          3   2.99
+Casablanca    matin     S-CAS-002   S-CAS-082         19   4.44
+Casablanca    matin     S-CAS-004   S-CAS-085         14   4.49
+Casablanca    matin     S-CAS-004   S-CAS-065         13   3.40

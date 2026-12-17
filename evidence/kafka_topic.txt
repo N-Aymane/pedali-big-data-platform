@@ -1,0 +1,9 @@
+$ docker compose exec -T kafka /opt/bitnami/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic trips
+
+Topic: trips	TopicId: dIVJ13WWS6-J6OIxfWZfmg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: trips	Partition: 0	Leader: 1	Replicas: 1	Isr: 1
+	Topic: trips	Partition: 1	Leader: 1	Replicas: 1	Isr: 1
+	Topic: trips	Partition: 2	Leader: 1	Replicas: 1	Isr: 1
+
+
+Exit code: 0

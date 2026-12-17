@@ -1,0 +1,15 @@
+{
+  "trip_id": "T-LATE-PROOF",
+  "user_id": "U-00000",
+  "vehicle_id": "V-BIKE-0000",
+  "vehicle_type": "BIKE",
+  "start_station": "S-CAS-001",
+  "end_station": "S-CAS-002",
+  "city": "Casablanca",
+  "status": "ENDED",
+  "duration_s": 1306,
+  "distance_km": 3.32,
+  "battery_pct": null,
+  "price_mad": 13.88,
+  "event_time": "2026-11-15T00:00:00Z"
+}

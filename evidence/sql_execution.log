@@ -1,0 +1,297 @@
+26/11/29 09:43:23 INFO SparkContext: Running Spark version 3.5.0
+26/11/29 09:43:23 INFO SparkContext: OS info Linux, 6.6.114.1-microsoft-standard-WSL2, amd64
+26/11/29 09:43:23 INFO SparkContext: Java version 17.0.8.1
+26/11/29 09:43:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/29 09:43:24 INFO ResourceUtils: ==============================================================
+26/11/29 09:43:24 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/29 09:43:24 INFO ResourceUtils: ==============================================================
+26/11/29 09:43:24 INFO SparkContext: Submitted application: Pedali-SQL
+26/11/29 09:43:24 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/29 09:43:24 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/11/29 09:43:24 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/29 09:43:24 INFO SecurityManager: Changing view acls to: jovyan
+26/11/29 09:43:24 INFO SecurityManager: Changing modify acls to: jovyan
+26/11/29 09:43:24 INFO SecurityManager: Changing view acls groups to: 
+26/11/29 09:43:24 INFO SecurityManager: Changing modify acls groups to: 
+26/11/29 09:43:24 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/11/29 09:43:24 INFO Utils: Successfully started service 'sparkDriver' on port 45919.
+26/11/29 09:43:24 INFO SparkEnv: Registering MapOutputTracker
+26/11/29 09:43:24 INFO SparkEnv: Registering BlockManagerMaster
+26/11/29 09:43:24 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/29 09:43:24 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/29 09:43:24 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/29 09:43:24 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-7de345c2-f353-4462-8803-3297ffaa2512
+26/11/29 09:43:24 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/29 09:43:24 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/29 09:43:24 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/29 09:43:24 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/11/29 09:43:24 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+26/11/29 09:43:24 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/29 09:43:24 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.5:7077 after 21 ms (0 ms spent in bootstraps)
+26/11/29 09:43:24 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261129094324-0008
+26/11/29 09:43:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129094324-0008/0 on worker-20261129094042-172.18.0.4-43507 (172.18.0.4:43507) with 1 core(s)
+26/11/29 09:43:24 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129094324-0008/0 on hostPort 172.18.0.4:43507 with 1 core(s), 1024.0 MiB RAM
+26/11/29 09:43:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261129094324-0008/1 on worker-20261129094043-172.18.0.9-33607 (172.18.0.9:33607) with 1 core(s)
+26/11/29 09:43:24 INFO StandaloneSchedulerBackend: Granted executor ID app-20261129094324-0008/1 on hostPort 172.18.0.9:33607 with 1 core(s), 1024.0 MiB RAM
+26/11/29 09:43:24 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38581.
+26/11/29 09:43:24 INFO NettyBlockTransferService: Server created on 91816c4a019b:38581
+26/11/29 09:43:24 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/29 09:43:24 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 91816c4a019b, 38581, None)
+26/11/29 09:43:24 INFO BlockManagerMasterEndpoint: Registering block manager 91816c4a019b:38581 with 434.4 MiB RAM, BlockManagerId(driver, 91816c4a019b, 38581, None)
+26/11/29 09:43:24 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 91816c4a019b, 38581, None)
+26/11/29 09:43:24 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 91816c4a019b, 38581, None)
+26/11/29 09:43:24 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129094324-0008/0 is now RUNNING
+26/11/29 09:43:24 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261129094324-0008/1 is now RUNNING
+26/11/29 09:43:24 INFO SingleEventLogFileWriter: Logging events to file:/opt/pedali/evidence/eventlogs/app-20261129094324-0008.inprogress
+26/11/29 09:43:25 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+=== EXPLAIN TRUE: JOIN WITH STATIONS ===
+== Parsed Logical Plan ==
+'Project [t.*, 's.name AS station_name#130, 's.district AS district#131, 's.zone_type, 's.capacity]
++- Join Inner, (start_station#4 = id#26)
+   :- SubqueryAlias t
+   :  +- Filter (((status#7 = ENDED) AND (duration_s#8 >= 0)) AND (price_mad#11 >= cast(0 as double)))
+   :     +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+   +- SubqueryAlias s
+      +- ResolvedHint (strategy=broadcast)
+         +- Relation [id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33,vertex_id#34L] json
+
+== Analyzed Logical Plan ==
+trip_id: string, user_id: string, vehicle_id: string, vehicle_type: string, start_station: string, end_station: string, city: string, status: string, duration_s: int, distance_km: double, battery_pct: int, price_mad: double, event_time: timestamp, station_name: string, district: string, zone_type: string, capacity: int
+Project [trip_id#0, user_id#1, vehicle_id#2, vehicle_type#3, start_station#4, end_station#5, city#6, status#7, duration_s#8, distance_km#9, battery_pct#10, price_mad#11, event_time#12, name#27 AS station_name#130, district#29 AS district#131, zone_type#30, capacity#31]
++- Join Inner, (start_station#4 = id#26)
+   :- SubqueryAlias t
+   :  +- Filter (((status#7 = ENDED) AND (duration_s#8 >= 0)) AND (price_mad#11 >= cast(0 as double)))
+   :     +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+   +- SubqueryAlias s
+      +- ResolvedHint (strategy=broadcast)
+         +- Relation [id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33,vertex_id#34L] json
+
+== Optimized Logical Plan ==
+Project [trip_id#0, user_id#1, vehicle_id#2, vehicle_type#3, start_station#4, end_station#5, city#6, status#7, duration_s#8, distance_km#9, battery_pct#10, price_mad#11, event_time#12, name#27 AS station_name#130, district#29, zone_type#30, capacity#31]
++- Join Inner, (start_station#4 = id#26), rightHint=(strategy=broadcast)
+   :- Filter ((((isnotnull(status#7) AND isnotnull(duration_s#8)) AND isnotnull(price_mad#11)) AND (((status#7 = ENDED) AND (duration_s#8 >= 0)) AND (price_mad#11 >= 0.0))) AND isnotnull(start_station#4))
+   :  +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+   +- Project [id#26, name#27, district#29, zone_type#30, capacity#31]
+      +- Filter isnotnull(id#26)
+         +- Relation [id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33,vertex_id#34L] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [trip_id#0, user_id#1, vehicle_id#2, vehicle_type#3, start_station#4, end_station#5, city#6, status#7, duration_s#8, distance_km#9, battery_pct#10, price_mad#11, event_time#12, name#27 AS station_name#130, district#29, zone_type#30, capacity#31]
+   +- BroadcastHashJoin [start_station#4], [id#26], Inner, BuildRight, false
+      :- Filter ((((((isnotnull(status#7) AND isnotnull(duration_s#8)) AND isnotnull(price_mad#11)) AND (status#7 = ENDED)) AND (duration_s#8 >= 0)) AND (price_mad#11 >= 0.0)) AND isnotnull(start_station#4))
+      :  +- FileScan json [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] Batched: false, DataFilters: [isnotnull(status#7), isnotnull(duration_s#8), isnotnull(price_mad#11), (status#7 = ENDED), (dura..., Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/pedali/data/trips_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), IsNotNull(duration_s), IsNotNull(price_mad), EqualTo(status,ENDED), GreaterTh..., ReadSchema: struct<trip_id:string,user_id:string,vehicle_id:string,vehicle_type:string,start_station:string,e...
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=607]
+         +- Filter isnotnull(id#26)
+            +- FileScan json [id#26,name#27,district#29,zone_type#30,capacity#31] Batched: false, DataFilters: [isnotnull(id#26)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/pedali/data/stations.json], PartitionFilters: [], PushedFilters: [IsNotNull(id)], ReadSchema: struct<id:string,name:string,district:string,zone_type:string,capacity:int>
+
+{
+  "spark_version": "3.5.0",
+  "app_id": "app-20261129094324-0008",
+  "input_rows": 50000,
+  "cleaned_ended_rows": 37290,
+  "stations": 400,
+  "revenue_by_city": [
+    {
+      "city": "Casablanca",
+      "revenue_mad": 177870.29
+    },
+    {
+      "city": "Marrakech",
+      "revenue_mad": 256510.8
+    },
+    {
+      "city": "Rabat",
+      "revenue_mad": 133716.11
+    },
+    {
+      "city": "Tanger",
+      "revenue_mad": 133550.77
+    }
+  ],
+  "sql_revenue_by_city": [
+    {
+      "city": "Casablanca",
+      "revenue_mad": 177870.29
+    },
+    {
+      "city": "Marrakech",
+      "revenue_mad": 256510.8
+    },
+    {
+      "city": "Rabat",
+      "revenue_mad": 133716.11
+    },
+    {
+      "city": "Tanger",
+      "revenue_mad": 133550.77
+    }
+  ],
+  "zone_kpi": [
+    {
+      "city": "Casablanca",
+      "zone_type": "affaires",
+      "trips": 1469,
+      "revenue_mad": 27888.76
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "gare",
+      "trips": 3191,
+      "revenue_mad": 60202.79
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "plage",
+      "trips": 1189,
+      "revenue_mad": 22429.96
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "residentiel",
+      "trips": 1342,
+      "revenue_mad": 24792.81
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "tourisme",
+      "trips": 1126,
+      "revenue_mad": 20686.45
+    },
+    {
+      "city": "Casablanca",
+      "zone_type": "universite",
+      "trips": 1160,
+      "revenue_mad": 21869.52
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "affaires",
+      "trips": 1427,
+      "revenue_mad": 27536.03
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "gare",
+      "trips": 3182,
+      "revenue_mad": 59801.33
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "plage",
+      "trips": 3239,
+      "revenue_mad": 61953.76
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "residentiel",
+      "trips": 1397,
+      "revenue_mad": 26093.95
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "tourisme",
+      "trips": 1095,
+      "revenue_mad": 20712.21
+    },
+    {
+      "city": "Marrakech",
+      "zone_type": "universite",
+      "trips": 3228,
+      "revenue_mad": 60413.52
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "affaires",
+      "trips": 1358,
+      "revenue_mad": 25666.08
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "gare",
+      "trips": 1138,
+      "revenue_mad": 21233.41
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "plage",
+      "trips": 1130,
+      "revenue_mad": 21124.25
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "residentiel",
+      "trips": 1342,
+      "revenue_mad": 25234.49
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "tourisme",
+      "trips": 1020,
+      "revenue_mad": 18822.55
+    },
+    {
+      "city": "Rabat",
+      "zone_type": "universite",
+      "trips": 1172,
+      "revenue_mad": 21635.33
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "affaires",
+      "trips": 1410,
+      "revenue_mad": 26586.56
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "gare",
+      "trips": 1205,
+      "revenue_mad": 23111.41
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "plage",
+      "trips": 1106,
+      "revenue_mad": 21037.02
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "residentiel",
+      "trips": 1287,
+      "revenue_mad": 24039.97
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "tourisme",
+      "trips": 1024,
+      "revenue_mad": 18849.65
+    },
+    {
+      "city": "Tanger",
+      "zone_type": "universite",
+      "trips": 1053,
+      "revenue_mad": 19926.16
+    }
+  ],
+  "trip_bands": [
+    {
+      "trip_band": "court",
+      "count": 4560
+    },
+    {
+      "trip_band": "long",
+      "count": 19725
+    },
+    {
+      "trip_band": "moyen",
+      "count": 13005
+    }
+  ],
+  "dataframe_seconds": 4.4471134469999924,
+  "sql_seconds": 0.9563739639997948,
+  "udf_seconds": 1.6965187249998053,
+  "native_expression_seconds": 0.6708762899997964,
+  "total_seconds": 17.657509354000013,
+  "physical_join": "BroadcastHashJoin",
+  "measurement_note": "Single runs, including different JVM warm-up and I/O; not a controlled benchmark."
+}

@@ -1,0 +1,12 @@
+$ docker compose exec -T kafka /opt/bitnami/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --all-groups
+
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-audit    trips           0          1195            1195            0               -               -               -
+pedali-audit    trips           1          1134            1134            0               -               -               -
+pedali-audit    trips           2          1141            1141            0               -               -               -
+
+
+Consumer group 'pedali-audit' has no active members.
+
+Exit code: 0

@@ -1,0 +1,20 @@
+Source : graphframes_execution.log
+Corridors >= 5 trajets. Extraits exacts du sink stdout GraphFrames.
+
+=== MOTIFS ALLERS-RETOURS (find) ===
++---------+---------+----------+---------+------------+
+|a        |b        |city      |out_trips|return_trips|
++---------+---------+----------+---------+------------+
+|S-CAS-004|S-CAS-005|Casablanca|251      |249         |
+|S-TAN-004|S-TAN-005|Tanger    |251      |250         |
+|S-RAB-004|S-RAB-005|Rabat     |250      |250         |
+|S-MAR-004|S-MAR-005|Marrakech |249      |252         |
++---------+---------+----------+---------+------------+
+
+=== BOUCLE TOURISTIQUE MARRAKECH (find) ===
++---------+---------+---------+---------+----+----+----+
+|a        |b        |c        |city     |ab  |bc  |ca  |
++---------+---------+---------+---------+----+----+----+
+|S-MAR-001|S-MAR-002|S-MAR-003|Marrakech|2002|2001|2002|
++---------+---------+---------+---------+----+----+----+
+
