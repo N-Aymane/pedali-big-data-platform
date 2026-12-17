@@ -11,3 +11,4 @@ other/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+docs/rapport_final.pdf
