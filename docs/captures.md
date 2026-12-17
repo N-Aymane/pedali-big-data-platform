@@ -1,6 +1,6 @@
 # Index des preuves - Pedali.ma
 
-Les 25 captures ont ete prises sur l'execution locale du projet et couvrent les huit familles de preuves demandees.
+Les 28 captures ont été prises sur l'execution locale du projet et couvrent les huit familles de preuves demandées, plus le tableau de bord (`21_`, `22_`, `23_`).
 
 | Exigence | Captures principales |
 |---|---|
