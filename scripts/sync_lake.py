@@ -9,7 +9,7 @@ from botocore.exceptions import ClientError
 ROOT=Path('/opt/pedali') if Path('/opt/pedali').exists() else Path(__file__).resolve().parents[1]
 client=boto3.client('s3',endpoint_url='http://minio:9000',aws_access_key_id='minio',aws_secret_access_key='minio123',region_name='us-east-1')
 (ROOT/'lake/bronze/history').mkdir(parents=True,exist_ok=True)
-shutil.copy2(ROOT/'data/trips_history.jsonl',ROOT/'lake/bronze/history/trips_history.jsonl')
+shutil.copyfile(ROOT/'data/trips_history.jsonl',ROOT/'lake/bronze/history/trips_history.jsonl')
 try: client.head_bucket(Bucket='lake')
 except ClientError: client.create_bucket(Bucket='lake')
 files=[]
